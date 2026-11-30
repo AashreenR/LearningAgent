@@ -2,6 +2,7 @@ import json
 import logging
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 from openai import OpenAI
 
@@ -150,3 +151,80 @@ def chat(session_id: str, message: str) -> str:
     reply = "I reached the limit for this turn before I could finish. Please ask me to continue."
     db.save_message(session_id, {"role": "assistant", "content": reply})
     return reply
+
+
+def generate_topics(topic: str, context: str = "") -> list[dict[str, Any]]:
+    client = _client()
+    response = client.chat.completions.create(
+        model=settings.llm_model,
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "Design practical, well-sequenced learning roadmaps. Return only "
+                    'valid JSON with a "topics" array of 3 to 5 objects. Each object '
+                    'must have "title", "description", "estimated_time", and '
+                    '"resources" (2 or 3 objects, each with "title" and "url"). '
+                    "Use concise titles, explain the learning outcome, give realistic "
+                    "time estimates, and provide useful free resources with URLs you "
+                    "are confident exist. Prefer official documentation and reputable "
+                    "learning resources."
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"Learning goal: {topic}\nParent context: {context or 'Starting roadmap'}",
+            },
+        ],
+        response_format={"type": "json_object"},
+    )
+    content = response.choices[0].message.content
+    if not content:
+        raise ValueError("The learning coach returned an empty topic list.")
+    payload = json.loads(content)
+    topics = payload.get("topics") if isinstance(payload, dict) else None
+    if not isinstance(topics, list) or not 3 <= len(topics) <= 5:
+        raise ValueError("The learning coach returned an invalid topic list.")
+
+    normalized: list[dict[str, Any]] = []
+    for item in topics:
+        if not isinstance(item, dict):
+            raise ValueError("The learning coach returned an invalid topic.")
+        title = item.get("title")
+        description = item.get("description")
+        estimated_time = item.get("estimated_time")
+        resources = item.get("resources")
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (title, description, estimated_time)
+        ):
+            raise ValueError("A generated topic is missing its title or details.")
+        if not isinstance(resources, list) or not 1 <= len(resources) <= 4:
+            raise ValueError(f"Topic '{title}' has an invalid resource list.")
+        clean_resources = []
+        for resource in resources:
+            if not isinstance(resource, dict):
+                raise ValueError(f"Topic '{title}' has an invalid resource.")
+            resource_title = resource.get("title")
+            url = resource.get("url")
+            parsed_url = urlparse(url) if isinstance(url, str) else None
+            if (
+                not isinstance(resource_title, str)
+                or not resource_title.strip()
+                or parsed_url is None
+                or parsed_url.scheme not in {"http", "https"}
+                or not parsed_url.netloc
+            ):
+                raise ValueError(f"Topic '{title}' has an invalid resource URL.")
+            clean_resources.append(
+                {"title": resource_title.strip(), "url": url.strip()}
+            )
+        normalized.append(
+            {
+                "title": title.strip(),
+                "description": description.strip(),
+                "estimated_time": estimated_time.strip(),
+                "resources": clean_resources,
+            }
+        )
+    return normalized

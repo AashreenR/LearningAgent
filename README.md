@@ -1,6 +1,6 @@
 # AI Learning Coach
 
-A small FastAPI app that uses an OpenAI-compatible chat-completions API to build and track learning plans. Plans, steps, and per-browser chat history are stored in SQLite.
+A small FastAPI app that uses an OpenAI-compatible chat-completions API to build and track interactive learning maps. Each map grows as topics are expanded, and nodes include completion tracking and learning resources. Maps, nodes, and per-browser chat history are stored in SQLite.
 
 ## Run locally
 
@@ -41,6 +41,11 @@ The app creates `learning_coach.db` in this folder on startup. Run tests with `p
 - `POST /chat` — JSON body: `{"session_id":"...","message":"..."}`
 - `GET /plans` — saved plans and ordered steps
 - `POST /steps/{id}/toggle` — toggles one step
+- `GET /trees?session_id=...` — saved learning maps for a browser session
+- `POST /trees` — JSON body: `{"session_id":"...","topic":"AI engineering"}`; generates a new map
+- `POST /nodes/{id}/expand` — JSON body: `{"session_id":"..."}`; adds the next topic layer
+- `POST /nodes/{id}/deeper` — JSON body: `{"session_id":"..."}`; creates a separate map starting from that topic
+- `POST /nodes/{id}/progress` — JSON body: `{"session_id":"...","done":true}`; updates topic completion
 
 ## V1 limitations
 

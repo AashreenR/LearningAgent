@@ -52,6 +52,19 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=8000)
 
 
+class TreeRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+    topic: str = Field(min_length=1, max_length=500)
+
+
+class NodeRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+
+
+class NodeProgressRequest(NodeRequest):
+    done: bool
+
+
 @app.get("/")
 def home() -> FileResponse:
     return FileResponse(INDEX_FILE)
@@ -82,3 +95,77 @@ def toggle_step(step_id: int) -> dict:
     if step is None:
         raise HTTPException(status_code=404, detail="Step not found")
     return step
+
+
+@app.get("/trees")
+def learning_trees(session_id: str) -> list[dict]:
+    if not session_id or len(session_id) > 128:
+        raise HTTPException(status_code=422, detail="Invalid session ID")
+    return db.get_learning_trees(session_id)
+
+
+@app.post("/trees")
+def create_learning_tree(request: TreeRequest) -> dict:
+    topic = request.topic.strip()
+    if not topic:
+        raise HTTPException(status_code=422, detail="Topic must not be empty")
+    try:
+        topics = agent.generate_topics(topic)
+        tree_id = db.create_learning_tree(request.session_id, topic, topics)
+        tree = db.get_learning_tree(tree_id, request.session_id)
+        if tree is None:
+            raise RuntimeError("The new learning tree could not be loaded.")
+        return tree
+    except Exception as error:
+        logger.exception("Learning tree generation failed")
+        raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+@app.post("/nodes/{node_id}/expand")
+def expand_learning_node(node_id: int, request: NodeRequest) -> dict:
+    node = db.get_learning_node(node_id, request.session_id)
+    if node is None:
+        raise HTTPException(status_code=404, detail="Learning topic not found")
+    if not node["children_generated"]:
+        try:
+            topics = agent.generate_topics(
+                node["title"], f"{node['topic']} → {node['title']}"
+            )
+            if not db.add_learning_children(node_id, topics):
+                raise RuntimeError("The learning topic could not be updated.")
+        except Exception as error:
+            logger.exception("Learning topic expansion failed node_id=%d", node_id)
+            raise HTTPException(status_code=502, detail=str(error)) from error
+    tree = db.get_learning_tree(node["tree_id"], request.session_id)
+    if tree is None:
+        raise HTTPException(status_code=404, detail="Learning tree not found")
+    return tree
+
+
+@app.post("/nodes/{node_id}/deeper")
+def create_deeper_tree(node_id: int, request: NodeRequest) -> dict:
+    node = db.get_learning_node(node_id, request.session_id)
+    if node is None:
+        raise HTTPException(status_code=404, detail="Learning topic not found")
+    try:
+        topics = agent.generate_topics(
+            node["title"], f"{node['topic']} → {node['title']}"
+        )
+        tree_id = db.create_learning_tree(
+            request.session_id, node["title"], topics
+        )
+        tree = db.get_learning_tree(tree_id, request.session_id)
+        if tree is None:
+            raise RuntimeError("The new learning tree could not be loaded.")
+        return tree
+    except Exception as error:
+        logger.exception("Deeper learning tree generation failed node_id=%d", node_id)
+        raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+@app.post("/nodes/{node_id}/progress")
+def set_node_progress(node_id: int, request: NodeProgressRequest) -> dict:
+    node = db.set_learning_node_done(node_id, request.session_id, request.done)
+    if node is None:
+        raise HTTPException(status_code=404, detail="Learning topic not found")
+    return node

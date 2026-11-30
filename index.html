@@ -3,78 +3,233 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Learning Coach</title>
+    <meta name="theme-color" content="#f7f8fc">
+    <title>Branch — your learning map</title>
     <style>
       :root {
         color-scheme: light;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #172033;
-        background: #f4f6fb;
+        color: #20233a;
+        background: #f7f8fc;
+        font-synthesis: none;
+        --ink: #20233a;
+        --muted: #81869a;
+        --line: #e9eaf2;
+        --purple: #7049e8;
+        --purple-dark: #5735c5;
+        --mint: #d9f6e8;
+        --peach: #ffe6d8;
+        --blue: #dceaff;
+        --yellow: #fff0c8;
       }
       * { box-sizing: border-box; }
       body { margin: 0; min-height: 100vh; }
-      header { padding: 22px 6vw; background: #fff; border-bottom: 1px solid #e5e9f2; }
-      header h1 { margin: 0; font-size: 1.25rem; }
-      header p { margin: 5px 0 0; color: #667085; font-size: .92rem; }
-      main {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 20px;
-        max-width: 1280px;
-        margin: 24px auto;
-        padding: 0 22px;
-        align-items: start;
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .app-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+      .sidebar { display: flex; flex-direction: column; padding: 23px 15px; background: #fff; border-right: 1px solid var(--line); }
+      .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 24px; color: var(--ink); font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+      .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 11px; color: white; background: linear-gradient(140deg, #9076ff, #6541db); box-shadow: 0 5px 12px #7049e833; }
+      .brand-mark svg { width: 19px; height: 19px; }
+      .side-label { padding: 10px 10px 9px; color: #a0a3b2; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .new-tree { display: flex; width: 100%; align-items: center; gap: 9px; padding: 11px 12px; border: 0; border-radius: 11px; color: var(--purple-dark); background: #f1edff; font-size: .87rem; font-weight: 750; text-align: left; transition: background .2s, transform .2s; }
+      .new-tree:hover { transform: translateY(-1px); background: #e9e1ff; }
+      .new-tree span { font-size: 1.15rem; line-height: 1; }
+      .tree-list { display: grid; gap: 5px; margin-top: 6px; }
+      .tree-link { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 10px; border: 0; border-radius: 10px; color: #666b80; background: transparent; text-align: left; }
+      .tree-link:hover { background: #f7f6fc; }
+      .tree-link.active { color: #4f37a6; background: #f3f0ff; font-weight: 700; }
+      .tree-emoji { font-size: 1.05rem; }
+      .tree-title { overflow: hidden; flex: 1; font-size: .82rem; text-overflow: ellipsis; white-space: nowrap; }
+      .tree-count { color: #a6a8b7; font-size: .7rem; }
+      .sidebar-foot { margin-top: auto; padding: 16px 10px 0; color: #a3a6b5; font-size: .72rem; line-height: 1.6; }
+      .workspace { min-width: 0; padding: 26px clamp(18px, 3.2vw, 48px) 48px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; max-width: 1480px; margin: 0 auto 28px; }
+      .breadcrumb { color: #9396a8; font-size: .8rem; }
+      .breadcrumb strong { color: #53576e; font-weight: 650; }
+      .avatar { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #e8e2ff; border-radius: 50%; color: #6248c5; background: #f0ecff; font-size: .76rem; font-weight: 800; }
+      .content { max-width: 1480px; margin: 0 auto; }
+      .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: 23px; }
+      .eyebrow { margin: 0 0 7px; color: var(--purple); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; line-height: 1.12; }
+      .intro-copy { max-width: 580px; margin: 9px 0 0; color: #85899c; font-size: .92rem; line-height: 1.6; }
+      .progress-pill { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #ececf4; border-radius: 999px; color: #6d7185; background: white; font-size: .77rem; white-space: nowrap; }
+      .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: #61c58c; box-shadow: 0 0 0 4px #e6f8ed; }
+      .create-card { display: flex; gap: 12px; padding: 14px; margin-bottom: 23px; border: 1px solid #e9e5fa; border-radius: 16px; background: linear-gradient(110deg, #f1edff, #fcfaff 72%); box-shadow: 0 5px 18px #3d267408; }
+      .input-wrap { display: flex; flex: 1; align-items: center; gap: 11px; min-width: 0; padding: 0 12px; border: 1px solid #e7e2f5; border-radius: 11px; background: white; }
+      .input-wrap svg { flex: 0 0 auto; color: #9c8bd8; }
+      .input-wrap input { width: 100%; min-width: 0; padding: 12px 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: .9rem; }
+      .input-wrap input::placeholder { color: #a0a2b1; }
+      .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 19px; border: 0; border-radius: 11px; color: white; background: var(--purple); box-shadow: 0 5px 12px #7049e82b; font-size: .84rem; font-weight: 750; transition: background .2s, transform .2s; }
+      .primary-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--purple-dark); }
+      button:disabled { opacity: .58; cursor: wait; }
+      .error { display: none; padding: 11px 14px; margin: -10px 0 17px; border: 1px solid #f4d0d0; border-radius: 10px; color: #a53d3d; background: #fff5f5; font-size: .83rem; }
+      .error.visible { display: block; }
+      .board { overflow: hidden; border: 1px solid #e9eaf2; border-radius: 17px; background: white; box-shadow: 0 8px 30px #27214908; }
+      .board-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 19px; border-bottom: 1px solid #f0f0f5; }
+      .board-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .board-heading h2 { overflow: hidden; margin: 0; font-size: .94rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+      .node-total { padding: 4px 8px; border-radius: 99px; color: #7d6ac4; background: #f2efff; font-size: .68rem; font-weight: 750; white-space: nowrap; }
+      .board-actions { display: flex; align-items: center; gap: 8px; }
+      .text-button { padding: 7px 9px; border: 0; border-radius: 8px; color: #777b8e; background: transparent; font-size: .75rem; }
+      .text-button:hover { color: var(--purple); background: #f5f2ff; }
+      .canvas { min-height: 390px; padding: 27px 25px 38px; overflow: auto; background-color: #fdfdff; background-image: radial-gradient(#e9e7f2 1px, transparent 1px); background-size: 22px 22px; }
+      .map-root { display: flex; width: max-content; min-width: 100%; flex-direction: column; align-items: center; }
+      .root-card { display: flex; align-items: center; gap: 11px; padding: 12px 19px; border: 1px solid #d9cffc; border-radius: 14px; color: #5038aa; background: #f0ebff; box-shadow: 0 6px 16px #5638b015; font-size: .88rem; font-weight: 800; }
+      .root-icon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; color: white; background: linear-gradient(135deg, #967dff, #6947df); font-size: .9rem; }
+      .root-connector { height: 25px; border-left: 2px solid #dcd5f5; }
+      .branch-row { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: max-content; padding: 25px 7px 0; }
+      .branch-row::before { position: absolute; top: 0; right: 12%; left: 12%; border-top: 2px solid #e2def2; content: ""; }
+      .branch-row.single::before { display: none; }
+      .node-branch { position: relative; display: flex; width: 244px; flex: 0 0 244px; flex-direction: column; align-items: center; }
+      .node-branch::before { position: absolute; top: -25px; height: 25px; border-left: 2px solid #e2def2; content: ""; }
+      .branch-row.single .node-branch::before { display: none; }
+      .node-card { position: relative; width: 100%; min-height: 154px; padding: 13px; border: 1px solid #e9e8f0; border-radius: 13px; background: white; box-shadow: 0 5px 13px #3832520a; transition: transform .18s, box-shadow .18s, border-color .18s; }
+      .node-card:hover { transform: translateY(-2px); border-color: #cec2fb; box-shadow: 0 10px 22px #42356e12; }
+      .node-card.done { border-color: #bcebd0; background: #fbfffc; }
+      .node-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
+      .node-name { padding: 0; border: 0; color: #30334a; background: none; font-size: .85rem; font-weight: 780; line-height: 1.35; text-align: left; }
+      .node-name:hover { color: var(--purple); }
+      .check-wrap { display: inline-flex; flex: 0 0 auto; align-items: center; }
+      .node-check { width: 17px; height: 17px; margin: 1px 0 0; accent-color: #55b97e; cursor: pointer; }
+      .node-description { min-height: 35px; margin: 8px 0 10px; color: #898da0; font-size: .72rem; line-height: 1.5; }
+      .node-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+      .time-tag { color: #a0a2af; font-size: .67rem; }
+      .expand-button, .deeper-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 0; background: transparent; font-size: .68rem; font-weight: 730; }
+      .expand-button { padding: 5px 7px; border-radius: 7px; color: #6848d5; background: #f3f0ff; }
+      .expand-button:hover { background: #eae4ff; }
+      .deeper-button { padding: 5px 0 5px 5px; color: #9295a5; }
+      .deeper-button:hover { color: var(--purple); }
+      .descendants { position: relative; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: none; padding-top: 22px; }
+      .descendants::before { position: absolute; top: 0; height: 22px; border-left: 2px solid #e2def2; content: ""; }
+      .descendants > .branch-row { gap: 14px; padding-top: 18px; }
+      .descendants > .branch-row::before { border-color: #e6e2f4; }
+      .descendants .node-branch { width: 218px; flex-basis: 218px; }
+      .descendants .node-branch::before { top: -18px; height: 18px; }
+      .descendants .node-card { min-height: 145px; }
+      .leaf-hint { display: flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px dashed #ded9ee; border-radius: 9px; color: #9294a5; background: #fff; font-size: .69rem; }
+      .leaf-hint span { color: #7d68c9; }
+      .empty-state { display: grid; min-height: 355px; place-items: center; padding: 35px; text-align: center; }
+      .empty-illustration { display: grid; width: 76px; height: 76px; place-items: center; margin: 0 auto 16px; border-radius: 25px; color: #7049e8; background: #f0ebff; font-size: 2rem; transform: rotate(-5deg); }
+      .empty-state h3 { margin: 0 0 7px; font-size: 1.05rem; }
+      .empty-state p { max-width: 360px; margin: 0 auto; color: #898da0; font-size: .83rem; line-height: 1.55; }
+      .detail-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 21px; padding: 19px 21px; margin-top: 17px; border: 1px solid #e9eaf2; border-radius: 15px; background: white; }
+      .detail-card[hidden] { display: none; }
+      .detail-kicker { margin: 0 0 6px; color: #a0a2af; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .detail-card h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
+      .detail-copy { margin: 7px 0 0; color: #878b9d; font-size: .8rem; line-height: 1.55; }
+      .resources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 13px; }
+      .resources-label { margin-right: 2px; color: #a0a2af; font-size: .68rem; font-weight: 700; }
+      .resource-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #eceaf3; border-radius: 8px; color: #6651bb; background: #fcfbff; font-size: .7rem; text-decoration: none; }
+      .resource-link:hover { border-color: #d9cef9; background: #f6f3ff; }
+      .detail-time { align-self: start; padding: 7px 9px; border-radius: 8px; color: #7a7e92; background: #f6f6f9; font-size: .7rem; white-space: nowrap; }
+      .toast { position: fixed; right: 22px; bottom: 20px; z-index: 3; max-width: min(440px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid #f2d2d2; border-radius: 11px; color: #943d3d; background: white; box-shadow: 0 10px 35px #25203b20; font-size: .82rem; }
+      .toast[hidden] { display: none; }
+      @media (max-width: 850px) {
+        .app-shell { grid-template-columns: 205px minmax(0, 1fr); }
+        .workspace { padding-right: 18px; padding-left: 18px; }
+        .intro { grid-template-columns: 1fr; gap: 13px; }
+        .progress-pill { justify-self: start; }
       }
-      .panel { background: white; border: 1px solid #e5e9f2; border-radius: 14px; overflow: hidden; }
-      .panel h2 { margin: 0; padding: 18px 20px; font-size: 1rem; border-bottom: 1px solid #edf0f5; }
-      .chat-messages { height: min(62vh, 620px); min-height: 300px; padding: 20px; overflow-y: auto; }
-      .message { width: fit-content; max-width: 86%; margin: 0 0 12px; padding: 11px 14px; border-radius: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .message.coach { background: #f0f3f9; }
-      .message.user { margin-left: auto; color: white; background: #4659d8; }
-      .chat-form { display: flex; gap: 10px; padding: 14px; border-top: 1px solid #edf0f5; }
-      textarea { flex: 1; min-height: 44px; max-height: 130px; resize: vertical; padding: 11px 12px; border: 1px solid #d8deea; border-radius: 9px; font: inherit; }
-      button { padding: 0 17px; border: 0; border-radius: 9px; color: white; background: #4659d8; font: inherit; font-weight: 600; cursor: pointer; }
-      button:disabled { opacity: .55; cursor: wait; }
-      #plans { padding: 18px 20px; }
-      .empty { color: #667085; font-size: .95rem; line-height: 1.5; }
-      .plan { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid #edf0f5; }
-      .plan:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-      .plan h3 { margin: 0 0 12px; font-size: 1rem; }
-      .plan ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-      .step { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
-      .step input { margin-top: 4px; accent-color: #4659d8; }
-      .step label { flex: 1; }
-      .step.done label { color: #818a9b; text-decoration: line-through; }
-      a { color: #4659d8; text-underline-offset: 3px; }
-      .error { padding: 0 18px 12px; color: #b42318; font-size: .9rem; }
-      @media (max-width: 760px) {
-        main { grid-template-columns: 1fr; margin-top: 15px; padding: 0 12px; }
-        .chat-messages { height: 45vh; min-height: 260px; }
+      @media (max-width: 620px) {
+        .app-shell { grid-template-columns: 1fr; }
+        .sidebar { padding: 13px 15px 11px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .brand { padding: 0 3px 12px; }
+        .sidebar .side-label, .sidebar-foot { display: none; }
+        .sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .new-tree { width: auto; padding: 9px 11px; white-space: nowrap; }
+        .tree-list { display: flex; overflow: auto; margin-top: 10px; }
+        .tree-link { width: auto; max-width: 210px; flex: 0 0 auto; padding: 8px 10px; background: #faf9fd; }
+        .workspace { padding: 18px 12px 32px; }
+        .topbar { margin-bottom: 21px; }
+        .create-card { gap: 8px; padding: 9px; }
+        .primary-button { padding: 0 12px; }
+        .canvas { min-height: 330px; padding: 23px 15px 30px; }
+        .branch-row { gap: 14px; }
+        .detail-card { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+        .detail-time { grid-row: 1; justify-self: start; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       }
     </style>
   </head>
   <body>
-    <header>
-      <h1>Learning Coach</h1>
-      <p>Tell me what you want to learn. We’ll make a practical plan together.</p>
-    </header>
-    <main>
-      <section class="panel" aria-labelledby="chat-title">
-        <h2 id="chat-title">Coach chat</h2>
-        <div id="messages" class="chat-messages" aria-live="polite">
-          <div class="message coach">Hi! What would you like to learn? I’ll ask a couple of quick questions and build a plan for you.</div>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Learning maps">
+        <div class="sidebar-top">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 20V10m0 0-5-5m5 5 5-5M12 15l-4 4m4-4 4 4"/>
+                <circle cx="12" cy="4" r="2"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="4" r="2"/>
+              </svg>
+            </span>
+            branch
+          </div>
+          <button class="new-tree" id="new-tree" type="button"><span aria-hidden="true">＋</span> New learning map</button>
         </div>
-        <div id="chat-error" class="error" role="alert"></div>
-        <form id="chat-form" class="chat-form">
-          <textarea id="message-input" aria-label="Message" placeholder="I want to learn..." required></textarea>
-          <button id="send-button" type="submit">Send</button>
-        </form>
-      </section>
-      <section class="panel" aria-labelledby="plans-title">
-        <h2 id="plans-title">Your learning plans</h2>
-        <div id="plans"><p class="empty">Your saved plans will show up here.</p></div>
-      </section>
-    </main>
+        <div class="side-label">Your learning maps</div>
+        <nav class="tree-list" id="tree-list" aria-label="Saved learning maps"></nav>
+        <div class="sidebar-foot">A little progress every day<br>grows into something big. 🌱</div>
+      </aside>
+      <main class="workspace">
+        <div class="topbar">
+          <div class="breadcrumb">Your space <span aria-hidden="true">/</span> <strong>Learning map</strong></div>
+          <div class="avatar" aria-label="Your learning space">Y</div>
+        </div>
+        <div class="content">
+          <section class="intro">
+            <div>
+              <p class="eyebrow">Learn with a little more direction</p>
+              <h1>Big goals, <span style="color:#7049e8">small branches.</span></h1>
+              <p class="intro-copy">Turn something you’re curious about into a learning path you can actually follow. Grow the map one topic at a time.</p>
+            </div>
+            <div class="progress-pill"><span class="progress-dot"></span><span id="progress-summary">Your progress is ready when you are</span></div>
+          </section>
+          <form class="create-card" id="create-form">
+            <label class="input-wrap" for="topic-input">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+              </svg>
+              <input id="topic-input" name="topic" maxlength="500" placeholder="What would you love to learn?  e.g. AI engineering" required>
+            </label>
+            <button class="primary-button" id="generate-button" type="submit"><span aria-hidden="true">✦</span> Grow my map</button>
+          </form>
+          <div class="error" id="page-error" role="alert"></div>
+          <section class="board" aria-labelledby="map-title">
+            <div class="board-head">
+              <div class="board-heading">
+                <h2 id="map-title">Your learning map</h2>
+                <span class="node-total" id="node-total">0 topics</span>
+              </div>
+              <div class="board-actions">
+                <button class="text-button" id="fit-map" type="button" title="Scroll map to the start">↔ &nbsp;Center map</button>
+              </div>
+            </div>
+            <div class="canvas" id="canvas">
+              <div class="empty-state">
+                <div>
+                  <div class="empty-illustration" aria-hidden="true">✳</div>
+                  <h3>Your next big thing starts here</h3>
+                  <p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="detail-card" id="detail-card" aria-live="polite" hidden>
+            <div>
+              <p class="detail-kicker">A little more about this topic</p>
+              <h3 id="detail-title"></h3>
+              <p class="detail-copy" id="detail-description"></p>
+              <div class="resources" id="resource-list"></div>
+            </div>
+            <div class="detail-time" id="detail-time"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="alert" hidden></div>
     <script>
       const sessionKey = "learning-coach-session-id";
       let sessionId = localStorage.getItem(sessionKey);
@@ -85,117 +240,360 @@
         localStorage.setItem(sessionKey, sessionId);
       }
 
-      const messages = document.querySelector("#messages");
-      const plansContainer = document.querySelector("#plans");
-      const chatError = document.querySelector("#chat-error");
-      const input = document.querySelector("#message-input");
-      const sendButton = document.querySelector("#send-button");
+      const treeList = document.querySelector("#tree-list");
+      const canvas = document.querySelector("#canvas");
+      const errorBox = document.querySelector("#page-error");
+      const toast = document.querySelector("#toast");
+      const form = document.querySelector("#create-form");
+      const topicInput = document.querySelector("#topic-input");
+      const generateButton = document.querySelector("#generate-button");
+      let trees = [];
+      let activeTreeId = null;
+      let selectedNode = null;
+      let toastTimer;
 
-      function addMessage(text, role) {
-        const element = document.createElement("div");
-        element.className = `message ${role}`;
-        element.textContent = text;
-        messages.append(element);
-        messages.scrollTop = messages.scrollHeight;
+      function requestOptions(body) {
+        return {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId, ...body })
+        };
       }
 
-      async function loadPlans() {
-        const response = await fetch("/plans");
-        if (!response.ok) throw new Error("Could not load plans.");
-        const plans = await response.json();
-        plansContainer.replaceChildren();
-        if (plans.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "empty";
-          empty.textContent = "Your saved plans will show up here.";
-          plansContainer.append(empty);
+      async function checkedFetch(url, options) {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "Something went wrong. Please try again.");
+        return data;
+      }
+
+      function flatten(nodes, all = []) {
+        for (const node of nodes) {
+          all.push(node);
+          flatten(node.children || [], all);
+        }
+        return all;
+      }
+
+      function progressFor(tree) {
+        const nodes = flatten(tree.nodes);
+        const completed = nodes.filter((node) => node.done).length;
+        return { total: nodes.length, completed };
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.add("visible");
+      }
+
+      function clearError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("visible");
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+      }
+
+      function renderSidebar() {
+        treeList.replaceChildren();
+        for (const tree of trees) {
+          const progress = progressFor(tree);
+          const button = document.createElement("button");
+          button.className = `tree-link${tree.id === activeTreeId ? " active" : ""}`;
+          button.type = "button";
+          button.setAttribute("aria-current", tree.id === activeTreeId ? "page" : "false");
+          const emoji = document.createElement("span");
+          emoji.className = "tree-emoji";
+          emoji.setAttribute("aria-hidden", "true");
+          emoji.textContent = "🌿";
+          const name = document.createElement("span");
+          name.className = "tree-title";
+          name.textContent = tree.topic;
+          const count = document.createElement("span");
+          count.className = "tree-count";
+          count.textContent = `${progress.completed}/${progress.total}`;
+          button.append(emoji, name, count);
+          button.addEventListener("click", () => {
+            activeTreeId = tree.id;
+            selectedNode = null;
+            render();
+          });
+          treeList.append(button);
+        }
+      }
+
+      function createNodeCard(node, depth) {
+        const branch = document.createElement("div");
+        branch.className = "node-branch";
+        const card = document.createElement("article");
+        card.className = `node-card${node.done ? " done" : ""}`;
+        const top = document.createElement("div");
+        top.className = "node-top";
+        const title = document.createElement("button");
+        title.className = "node-name";
+        title.type = "button";
+        title.textContent = node.title;
+        title.setAttribute("aria-label", `Open ${node.title}`);
+        title.addEventListener("click", () => {
+          selectedNode = node;
+          renderDetail();
+          if (!node.children_generated) expandNode(node);
+        });
+        const checkWrap = document.createElement("label");
+        checkWrap.className = "check-wrap";
+        checkWrap.title = "Mark topic complete";
+        const checkbox = document.createElement("input");
+        checkbox.className = "node-check";
+        checkbox.type = "checkbox";
+        checkbox.checked = node.done;
+        checkbox.setAttribute("aria-label", `Mark ${node.title} complete`);
+        checkbox.addEventListener("click", (event) => event.stopPropagation());
+        checkbox.addEventListener("change", () => toggleNode(node, checkbox));
+        checkWrap.append(checkbox);
+        top.append(title, checkWrap);
+
+        const description = document.createElement("p");
+        description.className = "node-description";
+        description.textContent = node.description;
+        const meta = document.createElement("div");
+        meta.className = "node-meta";
+        const time = document.createElement("span");
+        time.className = "time-tag";
+        time.textContent = `◷ ${node.estimated_time || "Self-paced"}`;
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.alignItems = "center";
+        const deeper = document.createElement("button");
+        deeper.className = "deeper-button";
+        deeper.type = "button";
+        deeper.textContent = "Go deeper";
+        deeper.title = `Create a new learning map starting at ${node.title}`;
+        deeper.addEventListener("click", () => createDeeperTree(node, deeper));
+        const expand = document.createElement("button");
+        expand.className = "expand-button";
+        expand.type = "button";
+        expand.textContent = node.children_generated
+          ? `${node.children.length} ${node.children.length === 1 ? "topic" : "topics"} ↓`
+          : depth >= 5 ? "Keep growing ↗" : "Grow branch ＋";
+        expand.addEventListener("click", () => {
+          selectedNode = node;
+          renderDetail();
+          if (!node.children_generated) expandNode(node, expand);
+          else if (node.children.length) {
+            node.children[0].element?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
+        });
+        actions.append(deeper, expand);
+        meta.append(time, actions);
+        card.append(top, description, meta);
+        branch.append(card);
+        node.element = card;
+
+        if (node.children?.length) {
+          const descendants = document.createElement("div");
+          descendants.className = "descendants";
+          descendants.append(createBranchRow(node.children, depth + 1));
+          branch.append(descendants);
+        } else if (node.children_generated) {
+          const leaf = document.createElement("div");
+          leaf.className = "descendants";
+          const hint = document.createElement("div");
+          hint.className = "leaf-hint";
+          hint.innerHTML = "<span>✦</span> This branch is complete — go deeper to make it a map";
+          leaf.append(hint);
+          branch.append(leaf);
+        }
+        return branch;
+      }
+
+      function createBranchRow(nodes, depth) {
+        const row = document.createElement("div");
+        row.className = `branch-row${nodes.length === 1 ? " single" : ""}`;
+        for (const node of nodes) row.append(createNodeCard(node, depth));
+        return row;
+      }
+
+      function renderMap(tree) {
+        const root = document.createElement("div");
+        root.className = "map-root";
+        const rootCard = document.createElement("div");
+        rootCard.className = "root-card";
+        const icon = document.createElement("span");
+        icon.className = "root-icon";
+        icon.textContent = "✦";
+        const label = document.createElement("span");
+        label.textContent = tree.topic;
+        rootCard.append(icon, label);
+        root.append(rootCard);
+        if (tree.nodes.length) {
+          const connector = document.createElement("div");
+          connector.className = "root-connector";
+          root.append(connector, createBranchRow(tree.nodes, 1));
+        }
+        canvas.replaceChildren(root);
+      }
+
+      function renderDetail() {
+        const panel = document.querySelector("#detail-card");
+        if (!selectedNode) {
+          panel.hidden = true;
           return;
         }
-        for (const plan of plans) {
-          const section = document.createElement("section");
-          section.className = "plan";
-          const heading = document.createElement("h3");
-          heading.textContent = plan.topic;
-          section.append(heading);
-          const list = document.createElement("ol");
-          for (const step of plan.steps) {
-            const item = document.createElement("li");
-            item.className = `step${step.done ? " done" : ""}`;
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.checked = step.done;
-            checkbox.id = `step-${step.id}`;
-            checkbox.addEventListener("change", async () => {
-              checkbox.disabled = true;
-              try {
-                const result = await fetch(`/steps/${step.id}/toggle`, { method: "POST" });
-                if (!result.ok) throw new Error("Could not update this step.");
-                await loadPlans();
-              } catch (error) {
-                checkbox.checked = !checkbox.checked;
-                showPlanError(error.message);
-              } finally {
-                checkbox.disabled = false;
-              }
-            });
-            const label = document.createElement("label");
-            label.htmlFor = checkbox.id;
-            if (step.url) {
-              const link = document.createElement("a");
-              link.href = step.url;
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.textContent = step.title;
-              label.append(link);
-            } else {
-              label.textContent = step.title;
-            }
-            item.append(checkbox, label);
-            list.append(item);
-          }
-          section.append(list);
-          plansContainer.append(section);
+        panel.hidden = false;
+        document.querySelector("#detail-title").textContent = selectedNode.title;
+        document.querySelector("#detail-description").textContent = selectedNode.description;
+        document.querySelector("#detail-time").textContent = `◷ ${selectedNode.estimated_time || "Self-paced"}`;
+        const resources = document.querySelector("#resource-list");
+        resources.replaceChildren();
+        const label = document.createElement("span");
+        label.className = "resources-label";
+        label.textContent = "Start here:";
+        resources.append(label);
+        for (const resource of selectedNode.resources || []) {
+          const link = document.createElement("a");
+          link.className = "resource-link";
+          link.href = resource.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = `↗ ${resource.title}`;
+          resources.append(link);
         }
       }
 
-      function showPlanError(message) {
-        let error = document.querySelector("#plans-error");
-        if (!error) {
-          error = document.createElement("p");
-          error.id = "plans-error";
-          error.className = "error";
-          plansContainer.prepend(error);
+      function render() {
+        renderSidebar();
+        const tree = trees.find((item) => item.id === activeTreeId);
+        if (!tree) {
+          canvas.innerHTML = `<div class="empty-state"><div><div class="empty-illustration" aria-hidden="true">✳</div><h3>Your next big thing starts here</h3><p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p></div></div>`;
+          document.querySelector("#map-title").textContent = "Your learning map";
+          document.querySelector("#node-total").textContent = "0 topics";
+          document.querySelector("#progress-summary").textContent = "Your progress is ready when you are";
+          renderDetail();
+          return;
         }
-        error.textContent = message;
+        renderMap(tree);
+        const progress = progressFor(tree);
+        document.querySelector("#map-title").textContent = tree.topic;
+        document.querySelector("#node-total").textContent = `${progress.total} ${progress.total === 1 ? "topic" : "topics"}`;
+        document.querySelector("#progress-summary").textContent =
+          `${progress.completed} of ${progress.total} topics complete`;
+        renderDetail();
       }
 
-      document.querySelector("#chat-form").addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const message = input.value.trim();
-        if (!message) return;
-        addMessage(message, "user");
-        input.value = "";
-        chatError.textContent = "";
-        sendButton.disabled = true;
+      async function loadTrees() {
+        trees = await checkedFetch(`/trees?session_id=${encodeURIComponent(sessionId)}`);
+        if (!trees.some((tree) => tree.id === activeTreeId)) activeTreeId = trees[0]?.id ?? null;
+        render();
+      }
+
+      async function createTree(topic) {
+        clearError();
+        generateButton.disabled = true;
+        generateButton.textContent = "Growing your map…";
         try {
-          const response = await fetch("/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ session_id: sessionId, message })
-          });
-          const data = await response.json();
-          if (!response.ok) throw new Error(data.detail || "The coach could not respond.");
-          addMessage(data.reply, "coach");
-          await loadPlans();
+          const tree = await checkedFetch("/trees", requestOptions({ topic }));
+          trees.unshift(tree);
+          activeTreeId = tree.id;
+          selectedNode = null;
+          topicInput.value = "";
+          render();
         } catch (error) {
-          chatError.textContent = error.message;
+          showError(error.message);
         } finally {
-          sendButton.disabled = false;
-          input.focus();
+          generateButton.disabled = false;
+          generateButton.innerHTML = "<span aria-hidden=\"true\">✦</span> Grow my map";
         }
+      }
+
+      async function expandNode(node, button) {
+        if (node.children_generated) return;
+        if (button) {
+          button.disabled = true;
+          button.textContent = "Growing…";
+        }
+        try {
+          const updatedTree = await checkedFetch(
+            `/nodes/${node.id}/expand`,
+            requestOptions({})
+          );
+          trees = trees.map((tree) => tree.id === updatedTree.id ? updatedTree : tree);
+          selectedNode = findNode(updatedTree.nodes, node.id);
+          render();
+        } catch (error) {
+          showToast(error.message);
+          if (button) {
+            button.disabled = false;
+            button.textContent = "Grow branch ＋";
+          }
+        }
+      }
+
+      function findNode(nodes, id) {
+        for (const node of nodes) {
+          if (node.id === id) return node;
+          const found = findNode(node.children || [], id);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      async function createDeeperTree(node, button) {
+        button.disabled = true;
+        const originalLabel = button.textContent;
+        button.textContent = "Growing…";
+        try {
+          const tree = await checkedFetch(
+            `/nodes/${node.id}/deeper`,
+            requestOptions({})
+          );
+          trees.unshift(tree);
+          activeTreeId = tree.id;
+          selectedNode = null;
+          render();
+        } catch (error) {
+          showToast(error.message);
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
+      }
+
+      async function toggleNode(node, checkbox) {
+        checkbox.disabled = true;
+        try {
+          await checkedFetch(
+            `/nodes/${node.id}/progress`,
+            requestOptions({ done: checkbox.checked })
+          );
+          node.done = checkbox.checked;
+          render();
+        } catch (error) {
+          checkbox.checked = !checkbox.checked;
+          showToast(error.message);
+        } finally {
+          checkbox.disabled = false;
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const topic = topicInput.value.trim();
+        if (topic) createTree(topic);
       });
 
-      loadPlans().catch((error) => showPlanError(error.message));
+      document.querySelector("#new-tree").addEventListener("click", () => {
+        topicInput.focus();
+        document.querySelector(".create-card").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      document.querySelector("#fit-map").addEventListener("click", () => {
+        canvas.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+      });
+
+      loadTrees().catch((error) => showError(error.message));
     </script>
   </body>
 </html>
