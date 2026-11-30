@@ -81,10 +81,10 @@
       .branch-row { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: max-content; padding: 25px 7px 0; }
       .branch-row::before { position: absolute; top: 0; right: 12%; left: 12%; border-top: 2px solid #e2def2; content: ""; }
       .branch-row.single::before { display: none; }
-      .node-branch { position: relative; display: flex; width: 244px; flex: 0 0 244px; flex-direction: column; align-items: center; }
+      .node-branch { position: relative; display: flex; width: max-content; flex: 0 0 auto; flex-direction: column; align-items: center; }
       .node-branch::before { position: absolute; top: -25px; height: 25px; border-left: 2px solid #e2def2; content: ""; }
       .branch-row.single .node-branch::before { display: none; }
-      .node-card { position: relative; width: 100%; min-height: 154px; padding: 13px; border: 1px solid #e9e8f0; border-radius: 13px; background: white; box-shadow: 0 5px 13px #3832520a; transition: transform .18s, box-shadow .18s, border-color .18s; }
+      .node-card { position: relative; width: 244px; min-height: 154px; padding: 13px; border: 1px solid #e9e8f0; border-radius: 13px; background: white; box-shadow: 0 5px 13px #3832520a; transition: transform .18s, box-shadow .18s, border-color .18s; }
       .node-card:hover { transform: translateY(-2px); border-color: #cec2fb; box-shadow: 0 10px 22px #42356e12; }
       .node-card.done { border-color: #bcebd0; background: #fbfffc; }
       .node-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
@@ -104,9 +104,9 @@
       .descendants::before { position: absolute; top: 0; height: 22px; border-left: 2px solid #e2def2; content: ""; }
       .descendants > .branch-row { gap: 14px; padding-top: 18px; }
       .descendants > .branch-row::before { border-color: #e6e2f4; }
-      .descendants .node-branch { width: 218px; flex-basis: 218px; }
+      .descendants .node-branch { width: max-content; flex-basis: auto; }
       .descendants .node-branch::before { top: -18px; height: 18px; }
-      .descendants .node-card { min-height: 145px; }
+      .descendants .node-card { width: 218px; min-height: 145px; }
       .leaf-hint { display: flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px dashed #ded9ee; border-radius: 9px; color: #9294a5; background: #fff; font-size: .69rem; }
       .leaf-hint span { color: #7d68c9; }
       .empty-state { display: grid; min-height: 355px; place-items: center; padding: 35px; text-align: center; }
