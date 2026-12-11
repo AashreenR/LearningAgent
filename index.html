@@ -123,6 +123,21 @@
       .resource-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #eceaf3; border-radius: 8px; color: #6651bb; background: #fcfbff; font-size: .7rem; text-decoration: none; }
       .resource-link:hover { border-color: #d9cef9; background: #f6f3ff; }
       .detail-time { align-self: start; padding: 7px 9px; border-radius: 8px; color: #7a7e92; background: #f6f6f9; font-size: .7rem; white-space: nowrap; }
+      .tree-coach { overflow: hidden; margin-top: 17px; border: 1px solid #e8e4f4; border-radius: 15px; background: white; box-shadow: 0 7px 25px #27214908; }
+      .tree-coach-head { display: flex; align-items: center; gap: 11px; padding: 15px 19px; border-bottom: 1px solid #f0eff5; }
+      .tree-coach-icon { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: #6546d0; background: #f0ecff; }
+      .tree-coach-head h2 { margin: 0; font-size: .9rem; }
+      .tree-coach-head p { margin: 4px 0 0; color: #898da0; font-size: .75rem; }
+      .tree-chat-messages { display: flex; min-height: 115px; max-height: 270px; flex-direction: column; gap: 9px; overflow-y: auto; padding: 15px 19px; }
+      .tree-chat-empty { align-self: flex-start; max-width: 640px; padding: 10px 12px; border-radius: 5px 12px 12px; color: #74788d; background: #f5f4fa; font-size: .78rem; line-height: 1.55; }
+      .tree-chat-bubble { max-width: min(78%, 680px); padding: 10px 12px; border-radius: 12px; color: #55596f; background: #f5f4fa; font-size: .78rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .tree-chat-bubble.user { align-self: flex-end; border-radius: 12px 5px 12px 12px; color: white; background: #7049e8; }
+      .tree-chat-form { display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px; border-top: 1px solid #f0eff5; background: #fcfbfe; }
+      .tree-chat-input { min-height: 42px; max-height: 115px; flex: 1; resize: vertical; padding: 11px 12px; border: 1px solid #e6e3ee; border-radius: 10px; outline: none; color: var(--ink); background: white; font: inherit; font-size: .8rem; }
+      .tree-chat-input:focus { border-color: #b7a5f2; box-shadow: 0 0 0 3px #7049e815; }
+      .tree-chat-input::placeholder { color: #a0a2b1; }
+      .tree-chat-send { min-height: 41px; padding: 0 15px; border: 0; border-radius: 10px; color: white; background: #7049e8; font-size: .78rem; font-weight: 750; }
+      .tree-chat-send:hover:not(:disabled) { background: #5735c5; }
       .toast { position: fixed; right: 22px; bottom: 20px; z-index: 3; max-width: min(440px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid #f2d2d2; border-radius: 11px; color: #943d3d; background: white; box-shadow: 0 10px 35px #25203b20; font-size: .82rem; }
       .toast[hidden] { display: none; }
       @media (max-width: 850px) {
@@ -148,6 +163,9 @@
         .branch-row { gap: 14px; }
         .detail-card { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
         .detail-time { grid-row: 1; justify-self: start; }
+        .tree-chat-form { gap: 7px; padding: 10px; }
+        .tree-chat-send { padding: 0 11px; }
+        .tree-chat-messages { padding: 13px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -217,6 +235,22 @@
               </div>
             </div>
           </section>
+          <section class="tree-coach" aria-labelledby="tree-coach-title">
+            <header class="tree-coach-head">
+              <span class="tree-coach-icon" aria-hidden="true">✦</span>
+              <div>
+                <h2 id="tree-coach-title">Customize this learning map</h2>
+                <p>Ask to add a topic where it fits, or remove a path you no longer need.</p>
+              </div>
+            </header>
+            <div class="tree-chat-messages" id="tree-chat-messages" aria-live="polite">
+              <div class="tree-chat-empty">Choose a learning map, then tell me what you’d like to change.</div>
+            </div>
+            <form class="tree-chat-form" id="tree-chat-form">
+              <textarea class="tree-chat-input" id="tree-chat-input" maxlength="8000" rows="1" placeholder="e.g. Add feature stores to the most relevant part of this map…" aria-label="Describe a change to this learning map" required></textarea>
+              <button class="tree-chat-send" id="tree-chat-send" type="submit">Send</button>
+            </form>
+          </section>
           <section class="detail-card" id="detail-card" aria-live="polite" hidden>
             <div>
               <p class="detail-kicker">A little more about this topic</p>
@@ -247,9 +281,17 @@
       const form = document.querySelector("#create-form");
       const topicInput = document.querySelector("#topic-input");
       const generateButton = document.querySelector("#generate-button");
+      const treeChatForm = document.querySelector("#tree-chat-form");
+      const treeChatInput = document.querySelector("#tree-chat-input");
+      const treeChatSend = document.querySelector("#tree-chat-send");
+      const treeChatMessages = document.querySelector("#tree-chat-messages");
       let trees = [];
       let activeTreeId = null;
       let selectedNode = null;
+      let treeChat = [];
+      let treeChatTreeId = null;
+      let treeChatReady = false;
+      let treeChatBusy = false;
       let toastTimer;
 
       function requestOptions(body) {
@@ -318,12 +360,68 @@
           count.textContent = `${progress.completed}/${progress.total}`;
           button.append(emoji, name, count);
           button.addEventListener("click", () => {
-            activeTreeId = tree.id;
-            selectedNode = null;
-            render();
+            activateTree(tree.id);
           });
           treeList.append(button);
         }
+      }
+
+      function renderTreeChat() {
+        treeChatMessages.replaceChildren();
+        if (!activeTreeId) {
+          const empty = document.createElement("div");
+          empty.className = "tree-chat-empty";
+          empty.textContent = "Choose a learning map, then tell me what you’d like to change.";
+          treeChatMessages.append(empty);
+        } else if (treeChat.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "tree-chat-empty";
+          empty.textContent = "Try “Add feature stores where they fit in this map” or “Remove the beginner Python path.”";
+          treeChatMessages.append(empty);
+        } else {
+          for (const message of treeChat) {
+            const bubble = document.createElement("div");
+            bubble.className = `tree-chat-bubble ${message.role}`;
+            bubble.textContent = message.content;
+            treeChatMessages.append(bubble);
+          }
+        }
+        treeChatSend.disabled = !activeTreeId || !treeChatReady || treeChatBusy;
+        treeChatInput.disabled = !activeTreeId || !treeChatReady || treeChatBusy;
+        treeChatMessages.scrollTop = treeChatMessages.scrollHeight;
+      }
+
+      async function loadTreeChat(treeId) {
+        treeChatTreeId = treeId;
+        treeChatReady = false;
+        treeChat = [];
+        renderTreeChat();
+        if (!treeId) {
+          treeChatReady = true;
+          renderTreeChat();
+          return;
+        }
+        try {
+          const history = await checkedFetch(
+            `/trees/${treeId}/chat?session_id=${encodeURIComponent(sessionId)}`
+          );
+          if (treeChatTreeId !== treeId) return;
+          treeChat = history;
+          treeChatReady = true;
+          renderTreeChat();
+        } catch (error) {
+          if (treeChatTreeId === treeId) showToast(error.message);
+        }
+      }
+
+      async function activateTree(treeId) {
+        activeTreeId = treeId;
+        selectedNode = null;
+        treeChatTreeId = treeId;
+        treeChat = [];
+        treeChatReady = false;
+        render();
+        await loadTreeChat(treeId);
       }
 
       function createNodeCard(node, depth) {
@@ -466,6 +564,7 @@
 
       function render() {
         renderSidebar();
+        renderTreeChat();
         const tree = trees.find((item) => item.id === activeTreeId);
         if (!tree) {
           canvas.innerHTML = `<div class="empty-state"><div><div class="empty-illustration" aria-hidden="true">✳</div><h3>Your next big thing starts here</h3><p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p></div></div>`;
@@ -487,7 +586,11 @@
       async function loadTrees() {
         trees = await checkedFetch(`/trees?session_id=${encodeURIComponent(sessionId)}`);
         if (!trees.some((tree) => tree.id === activeTreeId)) activeTreeId = trees[0]?.id ?? null;
+        treeChatTreeId = activeTreeId;
+        treeChat = [];
+        treeChatReady = false;
         render();
+        await loadTreeChat(activeTreeId);
       }
 
       async function createTree(topic) {
@@ -500,7 +603,11 @@
           activeTreeId = tree.id;
           selectedNode = null;
           topicInput.value = "";
+          treeChat = [];
+          treeChatTreeId = tree.id;
+          treeChatReady = false;
           render();
+          await loadTreeChat(tree.id);
         } catch (error) {
           showError(error.message);
         } finally {
@@ -553,7 +660,11 @@
           trees.unshift(tree);
           activeTreeId = tree.id;
           selectedNode = null;
+          treeChat = [];
+          treeChatTreeId = tree.id;
+          treeChatReady = false;
           render();
+          await loadTreeChat(tree.id);
         } catch (error) {
           showToast(error.message);
           button.disabled = false;
@@ -578,10 +689,47 @@
         }
       }
 
+      async function sendTreeChat(message) {
+        if (!activeTreeId || !treeChatReady || treeChatBusy) return;
+        treeChatBusy = true;
+        treeChat.push({ role: "user", content: message });
+        treeChatInput.value = "";
+        renderTreeChat();
+        try {
+          const result = await checkedFetch(
+            `/trees/${activeTreeId}/chat`,
+            requestOptions({ message })
+          );
+          const removedIds = new Set(
+            (result.action?.type === "remove_path" ? result.action.path : [])
+              .map((node) => node.id)
+          );
+          trees = trees.map((tree) => tree.id === result.tree.id ? result.tree : tree);
+          if (selectedNode && removedIds.has(selectedNode.id)) {
+            selectedNode = null;
+          } else if (selectedNode) {
+            selectedNode = findNode(result.tree.nodes, selectedNode.id);
+          }
+          treeChat.push({ role: "assistant", content: result.reply });
+          render();
+        } catch (error) {
+          showToast(error.message);
+        } finally {
+          treeChatBusy = false;
+          renderTreeChat();
+        }
+      }
+
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const topic = topicInput.value.trim();
         if (topic) createTree(topic);
+      });
+
+      treeChatForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const message = treeChatInput.value.trim();
+        if (message) sendTreeChat(message);
       });
 
       document.querySelector("#new-tree").addEventListener("click", () => {

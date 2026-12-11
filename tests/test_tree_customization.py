@@ -2,9 +2,11 @@ import json
 from types import SimpleNamespace
 
 import pytest
+from fastapi.testclient import TestClient
 
 import agent
 import db
+import main
 
 
 def setup_database(monkeypatch, tmp_path):
@@ -162,6 +164,7 @@ def test_tree_chat_rejects_untrusted_or_invalid_model_paths(monkeypatch, tmp_pat
 
     class FakeCompletions:
         def create(self, **kwargs):
+            assert kwargs["response_format"] == {"type": "json_object"}
             return SimpleNamespace(
                 choices=[
                     SimpleNamespace(
@@ -194,3 +197,42 @@ def test_tree_chat_rejects_untrusted_or_invalid_model_paths(monkeypatch, tmp_pat
         "Python fundamentals",
         "ML fundamentals",
     ]
+
+
+def test_tree_chat_api_validates_session_and_returns_updated_map(monkeypatch, tmp_path):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    expected_tree = db.get_learning_tree(tree_id, "learner-a")
+    assert expected_tree is not None
+    expected = {
+        "reply": "Added the topic.",
+        "action": {"type": "add_topic", "path": []},
+        "tree": expected_tree,
+    }
+
+    def fake_customize_tree(session_id, requested_tree_id, message):
+        assert session_id == "learner-a"
+        assert requested_tree_id == tree_id
+        assert message == "Add a topic"
+        return expected
+
+    monkeypatch.setattr(agent, "customize_tree", fake_customize_tree)
+
+    with TestClient(main.app) as client:
+        response = client.post(
+            f"/trees/{tree_id}/chat",
+            json={"session_id": "learner-a", "message": "Add a topic"},
+        )
+        history = client.get(
+            f"/trees/{tree_id}/chat", params={"session_id": "learner-a"}
+        )
+        unauthorized = client.post(
+            f"/trees/{tree_id}/chat",
+            json={"session_id": "learner-b", "message": "Remove a topic"},
+        )
+
+    assert response.status_code == 200
+    assert response.json() == expected
+    assert history.status_code == 200
+    assert history.json() == []
+    assert unauthorized.status_code == 404

@@ -1,6 +1,6 @@
 # AI Learning Coach
 
-A small FastAPI app that uses an OpenAI-compatible chat-completions API to build and track interactive learning maps. Each map grows as topics are expanded, and nodes include completion tracking and learning resources. Maps, nodes, and per-browser chat history are stored in SQLite.
+A small FastAPI app that uses an OpenAI-compatible chat-completions API to build and track interactive learning maps. Each map grows as topics are expanded, and nodes include completion tracking and learning resources. Chat with the map coach to add a topic at the right level, include any missing prerequisites, or remove a requested path. Maps, nodes, and per-browser chat history are stored in SQLite.
 
 ## Run locally
 
