@@ -64,6 +64,16 @@ def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_learning_nodes_tree
                 ON learning_nodes(tree_id, parent_id, position);
+            CREATE TABLE IF NOT EXISTS tree_chat_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                tree_id INTEGER NOT NULL REFERENCES learning_trees(id) ON DELETE CASCADE,
+                session_id TEXT NOT NULL,
+                role TEXT NOT NULL CHECK (role IN ('user', 'assistant')),
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+            CREATE INDEX IF NOT EXISTS idx_tree_chat_messages
+                ON tree_chat_messages(tree_id, session_id, id);
             """
         )
 
@@ -348,3 +358,156 @@ def get_learning_tree(tree_id: int, session_id: str) -> dict[str, Any] | None:
         if owner is None:
             return None
         return _node_tree(connection, tree_id)
+
+
+def get_tree_chat_history(tree_id: int, session_id: str) -> list[dict[str, str]]:
+    with _connect() as connection:
+        rows = connection.execute(
+            """
+            SELECT role, content FROM tree_chat_messages
+            WHERE tree_id = ? AND session_id = ? ORDER BY id
+            """,
+            (tree_id, session_id),
+        ).fetchall()
+    return [{"role": row["role"], "content": row["content"]} for row in rows]
+
+
+def save_tree_chat_message(
+    tree_id: int, session_id: str, role: str, content: str
+) -> None:
+    if role not in {"user", "assistant"}:
+        raise ValueError("tree chat role must be user or assistant")
+    with _connect() as connection:
+        connection.execute(
+            """
+            INSERT INTO tree_chat_messages (tree_id, session_id, role, content)
+            SELECT ?, ?, ?, ?
+            WHERE EXISTS (
+                SELECT 1 FROM learning_trees WHERE id = ? AND session_id = ?
+            )
+            """,
+            (tree_id, session_id, role, content, tree_id, session_id),
+        )
+        if connection.execute("SELECT changes()").fetchone()[0] == 0:
+            raise ValueError("Learning tree not found")
+
+
+def _resolve_node_path(
+    connection: sqlite3.Connection, tree_id: int, path: list[str]
+) -> tuple[int, list[dict[str, Any]]]:
+    parent_id: int | None = None
+    resolved: list[dict[str, Any]] = []
+    for title in path:
+        matches = connection.execute(
+            """
+            SELECT id, title FROM learning_nodes
+            WHERE tree_id = ? AND parent_id IS ? AND title = ?
+            ORDER BY position
+            """,
+            (tree_id, parent_id, title),
+        ).fetchall()
+        if len(matches) != 1:
+            raise ValueError(
+                f"Path segment '{title}' was not found uniquely in this learning map"
+            )
+        row = matches[0]
+        parent_id = row["id"]
+        resolved.append({"id": row["id"], "title": row["title"]})
+    if parent_id is None:
+        raise ValueError("A learning path must contain at least one topic")
+    return parent_id, resolved
+
+
+def add_learning_topic_path(
+    tree_id: int,
+    session_id: str,
+    parent_path: list[str],
+    intermediate_topics: list[dict[str, Any]],
+    topic: dict[str, Any],
+) -> list[dict[str, Any]]:
+    with _connect() as connection:
+        owner = connection.execute(
+            "SELECT 1 FROM learning_trees WHERE id = ? AND session_id = ?",
+            (tree_id, session_id),
+        ).fetchone()
+        if owner is None:
+            raise ValueError("Learning tree not found")
+        parent_id: int | None = None
+        resolved: list[dict[str, Any]] = []
+        if parent_path:
+            parent_id, resolved = _resolve_node_path(
+                connection, tree_id, parent_path
+            )
+
+        for item in [*intermediate_topics, topic]:
+            duplicate = connection.execute(
+                """
+                SELECT 1 FROM learning_nodes
+                WHERE tree_id = ? AND parent_id IS ? AND title = ?
+                """,
+                (tree_id, parent_id, item["title"]),
+            ).fetchone()
+            if duplicate:
+                raise ValueError(
+                    f"'{item['title']}' already exists under this learning topic"
+                )
+            position = connection.execute(
+                """
+                SELECT COALESCE(MAX(position), 0) + 1
+                FROM learning_nodes WHERE tree_id = ? AND parent_id IS ?
+                """,
+                (tree_id, parent_id),
+            ).fetchone()[0]
+            cursor = connection.execute(
+                """
+                INSERT INTO learning_nodes (
+                    tree_id, parent_id, position, title, description,
+                    estimated_time, resources_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    tree_id,
+                    parent_id,
+                    position,
+                    item["title"],
+                    item["description"],
+                    item["estimated_time"],
+                    json.dumps(item["resources"]),
+                ),
+            )
+            if parent_id is not None:
+                connection.execute(
+                    "UPDATE learning_nodes SET children_generated = 1 WHERE id = ?",
+                    (parent_id,),
+                )
+            parent_id = cursor.lastrowid
+            resolved.append({"id": parent_id, "title": item["title"]})
+    return resolved
+
+
+def remove_learning_topic_path(
+    tree_id: int, session_id: str, path: list[str]
+) -> list[dict[str, Any]]:
+    with _connect() as connection:
+        owner = connection.execute(
+            "SELECT 1 FROM learning_trees WHERE id = ? AND session_id = ?",
+            (tree_id, session_id),
+        ).fetchone()
+        if owner is None:
+            raise ValueError("Learning tree not found")
+        node_id, resolved = _resolve_node_path(connection, tree_id, path)
+        parent_id = connection.execute(
+            "SELECT parent_id FROM learning_nodes WHERE id = ?", (node_id,)
+        ).fetchone()["parent_id"]
+        connection.execute("DELETE FROM learning_nodes WHERE id = ?", (node_id,))
+        if parent_id is not None:
+            remaining_children = connection.execute(
+                "SELECT 1 FROM learning_nodes WHERE parent_id = ? LIMIT 1",
+                (parent_id,),
+            ).fetchone()
+            if remaining_children is None:
+                connection.execute(
+                    "UPDATE learning_nodes SET children_generated = 0 WHERE id = ?",
+                    (parent_id,),
+                )
+    return resolved

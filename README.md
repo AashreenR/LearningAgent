@@ -46,6 +46,8 @@ The app creates `learning_coach.db` in this folder on startup. Run tests with `p
 - `POST /nodes/{id}/expand` — JSON body: `{"session_id":"..."}`; adds the next topic layer
 - `POST /nodes/{id}/deeper` — JSON body: `{"session_id":"..."}`; creates a separate map starting from that topic
 - `POST /nodes/{id}/progress` — JSON body: `{"session_id":"...","done":true}`; updates topic completion
+- `GET /trees/{id}/chat?session_id=...` — conversation history for customizing a map
+- `POST /trees/{id}/chat` — JSON body: `{"session_id":"...","message":"Add feature stores where they fit"}`; asks the coach to place or remove a topic path and returns the updated map with its complete path
 
 ## V1 limitations
 

@@ -65,6 +65,10 @@ class NodeProgressRequest(NodeRequest):
     done: bool
 
 
+class TreeChatRequest(NodeRequest):
+    message: str = Field(min_length=1, max_length=8000)
+
+
 @app.get("/")
 def home() -> FileResponse:
     return FileResponse(INDEX_FILE)
@@ -169,3 +173,26 @@ def set_node_progress(node_id: int, request: NodeProgressRequest) -> dict:
     if node is None:
         raise HTTPException(status_code=404, detail="Learning topic not found")
     return node
+
+
+@app.get("/trees/{tree_id}/chat")
+def tree_chat_history(tree_id: int, session_id: str) -> list[dict[str, str]]:
+    if db.get_learning_tree(tree_id, session_id) is None:
+        raise HTTPException(status_code=404, detail="Learning tree not found")
+    return db.get_tree_chat_history(tree_id, session_id)
+
+
+@app.post("/trees/{tree_id}/chat")
+def customize_learning_tree(tree_id: int, request: TreeChatRequest) -> dict:
+    if db.get_learning_tree(tree_id, request.session_id) is None:
+        raise HTTPException(status_code=404, detail="Learning tree not found")
+    message = request.message.strip()
+    if not message:
+        raise HTTPException(status_code=422, detail="Message must not be empty")
+    try:
+        return agent.customize_tree(
+            request.session_id, tree_id, message
+        )
+    except Exception as error:
+        logger.exception("Learning tree customization failed tree_id=%d", tree_id)
+        raise HTTPException(status_code=502, detail=str(error)) from error
