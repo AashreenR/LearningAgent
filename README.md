@@ -1,60 +1,94 @@
-# AI Learning Coach
+# Branch — AI Learning Coach
 
-A small FastAPI app that uses an OpenAI-compatible chat-completions API to build and track interactive learning maps. Each map grows as topics are expanded, and nodes include completion tracking and learning resources. A plant visual grows as topics are completed, and the map coach stays in a right-side desktop rail (or an expandable sticky panel on small screens). Chat with the map coach to add a topic at the right level, include any missing prerequisites, or remove a requested path. Maps, nodes, and per-browser chat history are stored in SQLite.
+Branch turns a learning goal into an interactive, expandable map. Enter a subject such as “AI engineering” and the app generates an ordered set of topics, each with a short explanation, an estimated time, and learning resources. Expand a topic to reveal the next layer, or start a separate map to explore one topic more deeply.
+
+The map coach can also update an existing map through chat. Ask it to add a relevant topic, include any missing prerequisites, or remove a path; it places valid additions in context and shows the complete path it created. Check off topics as you learn and watch the plant progress visual grow. You can keep multiple maps, with a persistent chat rail on desktop and a compact expandable chat panel on small screens.
+
+## Features
+
+- Generate multiple learning maps from a subject or goal.
+- Expand any topic into a new layer of the map, or start a deeper map from that topic.
+- Read a description, time estimate, and curated resource links for each topic.
+- Track completed topics and see progress in the learning garden.
+- Customize a map in chat by adding topics in context or removing a topic path.
+- Use a responsive interface designed for desktop and mobile.
+
+## Architecture
+
+The app is a small browser-to-API application: a single-page HTML/CSS/JavaScript client talks to a FastAPI backend. The backend coordinates learning-map generation and edits with an OpenAI-compatible chat-completions provider, and stores maps, progress, and chat history in SQLite.
+
+See the [architecture diagram](docs/architecture.md) for the components and their interactions.
+
+## Technology
+
+- **Frontend:** `index.html` with vanilla JavaScript, CSS, and browser `localStorage` for the browser session ID.
+- **Backend:** FastAPI and Uvicorn (`main.py`).
+- **AI:** OpenAI Python SDK configured for an OpenAI-compatible chat-completions endpoint (`agent.py`).
+- **Storage:** SQLite (`db.py`); the database file is `learning_coach.db`.
+- **Container:** Dockerfile and Docker Compose configuration.
 
 ## Run locally
 
 Use Python 3.11 or newer. Create and activate a virtual environment:
 
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-2. Install dependencies:
+Install the dependencies:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-3. Configure the LLM:
+Configure an OpenAI-compatible LLM provider:
 
-   ```bash
-   cp .env.example .env
-   ```
+```bash
+cp .env.example .env
+```
 
-   Set `LLM_API_KEY` and `LLM_MODEL` in `.env`. The example uses Groq's OpenAI-compatible API URL.
+Set `LLM_API_KEY` and `LLM_MODEL` in `.env`. `LLM_BASE_URL` defaults to Groq's OpenAI-compatible API URL; change it if you use another compatible provider.
 
-4. Start the server:
+Start the app:
 
-   ```bash
-   uvicorn main:app --reload
-   ```
+```bash
+uvicorn main:app --reload
+```
 
-5. Open <http://localhost:8000>. Docker binds to `0.0.0.0` inside the container so it accepts connections, but use `localhost` (or `127.0.0.1`) in your browser. The chat page uses browser APIs that may not be enabled at `http://0.0.0.0`.
+Open <http://localhost:8000>. The app initializes the SQLite database on startup. Run the tests with:
 
-The app creates `learning_coach.db` in this folder on startup. Run tests with `pytest`.
+```bash
+pytest
+```
 
-## API
+### Run with Docker Compose
 
-- `GET /health` — basic health response
-- `POST /chat` — JSON body: `{"session_id":"...","message":"..."}`
-- `GET /plans` — saved plans and ordered steps
-- `POST /steps/{id}/toggle` — toggles one step
-- `GET /trees?session_id=...` — saved learning maps for a browser session
-- `POST /trees` — JSON body: `{"session_id":"...","topic":"AI engineering"}`; generates a new map
-- `POST /nodes/{id}/expand` — JSON body: `{"session_id":"..."}`; adds the next topic layer
-- `POST /nodes/{id}/deeper` — JSON body: `{"session_id":"..."}`; creates a separate map starting from that topic
-- `POST /nodes/{id}/progress` — JSON body: `{"session_id":"...","done":true}`; updates topic completion
-- `GET /trees/{id}/chat?session_id=...` — conversation history for customizing a map
-- `POST /trees/{id}/chat` — JSON body: `{"session_id":"...","message":"Add feature stores where they fit"}`; asks the coach to place or remove a topic path and returns the updated map with its complete path
+Create and configure `.env` as above, then run:
 
-## V1 limitations
+```bash
+docker compose up --build
+```
 
-- LLM calls use the synchronous OpenAI SDK. FastAPI runs these synchronous routes in its worker threadpool, but high concurrency will still need explicit timeouts, rate limits, and capacity planning.
-- SQLite is suitable for local/single-instance use; multiple app replicas and higher write volume call for a server database and migrations.
-- There is no authentication or authorization. Anyone who can reach the app can view and update plans.
-- Chat session IDs are browser-local identifiers, not credentials; history has no expiry or retention policy.
-- Chat history is sent in full on every turn, so long conversations can increase latency and token cost.
-- Plan URLs are generated by the model and are not checked for availability.
-- The tool loop is capped at six LLM iterations per request and has no retry or streaming behavior.
+Open <http://localhost:8000>. The Compose service reads configuration from `.env`. It does not currently mount a volume for SQLite, so data stored inside the container may not survive container replacement.
+
+## Main API routes
+
+- `GET /health` — basic health response.
+- `POST /trees` — generate a learning map.
+- `GET /trees?session_id=...` — list maps for a browser session.
+- `POST /nodes/{id}/expand` — generate the next topic layer.
+- `POST /nodes/{id}/deeper` — create a separate map starting from a topic.
+- `POST /nodes/{id}/progress` — update a topic's completion state.
+- `GET /trees/{id}/chat?session_id=...` and `POST /trees/{id}/chat` — read chat history and customize a map.
+
+The backend also retains the original plan-chat routes: `POST /chat`, `GET /plans`, and `POST /steps/{id}/toggle`.
+
+## Current limitations
+
+- There is no authentication or authorization. A browser session ID is an identifier, not a credential.
+- SQLite is suitable for local and single-instance use. Multiple app replicas or heavier write traffic need a server database and migrations.
+- The Docker Compose setup does not persist the database in a mounted volume by default.
+- LLM calls are synchronous, have no streaming or retry behavior, and the legacy plan-chat tool loop is capped at six iterations.
+- Chat history is sent in full on each customization turn; long conversations can increase latency and token cost.
+- Generated resource URLs are not checked for availability.
