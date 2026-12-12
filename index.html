@@ -48,14 +48,15 @@
       .breadcrumb { color: #9396a8; font-size: .8rem; }
       .breadcrumb strong { color: #53576e; font-weight: 650; }
       .avatar { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #e8e2ff; border-radius: 50%; color: #6248c5; background: #f0ecff; font-size: .76rem; font-weight: 800; }
-      .content { max-width: 1480px; margin: 0 auto; }
+      .content { display: grid; max-width: 1700px; grid-template-columns: minmax(0, 1fr) minmax(310px, 360px); align-items: start; gap: 22px; margin: 0 auto; }
+      .learning-column { display: grid; min-width: 0; gap: 18px; }
       .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: 23px; }
       .eyebrow { margin: 0 0 7px; color: var(--purple); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
       h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.055em; line-height: 1.12; }
       .intro-copy { max-width: 580px; margin: 9px 0 0; color: #85899c; font-size: .92rem; line-height: 1.6; }
       .progress-pill { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #ececf4; border-radius: 999px; color: #6d7185; background: white; font-size: .77rem; white-space: nowrap; }
       .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: #61c58c; box-shadow: 0 0 0 4px #e6f8ed; }
-      .create-card { display: flex; gap: 12px; padding: 14px; margin-bottom: 23px; border: 1px solid #e9e5fa; border-radius: 16px; background: linear-gradient(110deg, #f1edff, #fcfaff 72%); box-shadow: 0 5px 18px #3d267408; }
+      .create-card { display: flex; gap: 12px; padding: 14px; margin: 0; border: 1px solid #e9e5fa; border-radius: 16px; background: linear-gradient(110deg, #f1edff, #fcfaff 72%); box-shadow: 0 5px 18px #3d267408; }
       .input-wrap { display: flex; flex: 1; align-items: center; gap: 11px; min-width: 0; padding: 0 12px; border: 1px solid #e7e2f5; border-radius: 11px; background: white; }
       .input-wrap svg { flex: 0 0 auto; color: #9c8bd8; }
       .input-wrap input { width: 100%; min-width: 0; padding: 12px 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: .9rem; }
@@ -123,21 +124,39 @@
       .resource-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #eceaf3; border-radius: 8px; color: #6651bb; background: #fcfbff; font-size: .7rem; text-decoration: none; }
       .resource-link:hover { border-color: #d9cef9; background: #f6f3ff; }
       .detail-time { align-self: start; padding: 7px 9px; border-radius: 8px; color: #7a7e92; background: #f6f6f9; font-size: .7rem; white-space: nowrap; }
-      .tree-coach { overflow: hidden; margin-top: 17px; border: 1px solid #e8e4f4; border-radius: 15px; background: white; box-shadow: 0 7px 25px #27214908; }
-      .tree-coach-head { display: flex; align-items: center; gap: 11px; padding: 15px 19px; border-bottom: 1px solid #f0eff5; }
+      .growth-card { display: grid; min-height: 146px; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 13px; padding: 13px 17px; border: 1px solid #e7e4f0; border-radius: 16px; background: linear-gradient(115deg, #fffdf5, #fff 62%, #f6fff8); box-shadow: 0 6px 20px #27214908; }
+      .growth-art { display: grid; min-height: 118px; place-items: center; border-radius: 13px; background: radial-gradient(ellipse at 50% 80%, #e8f4dc 0, #f3f8ed 45%, transparent 72%); }
+      .growth-plant { width: 100px; height: 110px; overflow: visible; }
+      .growth-plant .sprout, .growth-plant .leaf, .growth-plant .branch, .growth-plant .canopy { opacity: 0; transform-box: fill-box; transform-origin: center bottom; transition: opacity .45s ease, transform .55s ease; }
+      .growth-plant .seed { opacity: 1; transition: opacity .3s ease; }
+      .growth-plant.stage-sprout .seed, .growth-plant.stage-growing .seed, .growth-plant.stage-branching .seed, .growth-plant.stage-flourishing .seed { opacity: 0; }
+      .growth-plant.stage-sprout .sprout, .growth-plant.stage-growing .sprout, .growth-plant.stage-branching .sprout, .growth-plant.stage-flourishing .sprout,
+      .growth-plant.stage-growing .leaf, .growth-plant.stage-branching .leaf, .growth-plant.stage-flourishing .leaf,
+      .growth-plant.stage-branching .branch, .growth-plant.stage-flourishing .branch,
+      .growth-plant.stage-flourishing .canopy { opacity: 1; transform: scale(1); }
+      .growth-copy { min-width: 0; }
+      .growth-kicker { margin: 0 0 4px; color: #9c8050; font-size: .65rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+      .growth-copy h2 { margin: 0; font-size: .94rem; letter-spacing: -.025em; }
+      .growth-message { margin: 6px 0 10px; color: #777b89; font-size: .75rem; line-height: 1.45; }
+      .growth-meter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #818596; font-size: .68rem; }
+      .growth-progress { width: 100%; height: 7px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: #edf0e9; }
+      .growth-progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9fc96f, #4aab78); transition: width .45s ease; }
+      .tree-coach { position: fixed; z-index: 4; top: 20px; right: clamp(18px, 3.2vw, 48px); bottom: 20px; display: flex; width: 360px; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #e8e4f4; border-radius: 15px; background: white; box-shadow: 0 7px 25px #27214908; }
+      .tree-coach-head { display: flex; flex: 0 0 auto; align-items: center; gap: 11px; padding: 15px 16px; border-bottom: 1px solid #f0eff5; }
       .tree-coach-icon { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: #6546d0; background: #f0ecff; }
       .tree-coach-head h2 { margin: 0; font-size: .9rem; }
       .tree-coach-head p { margin: 4px 0 0; color: #898da0; font-size: .75rem; }
-      .tree-chat-messages { display: flex; min-height: 115px; max-height: 270px; flex-direction: column; gap: 9px; overflow-y: auto; padding: 15px 19px; }
+      .tree-chat-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 9px; overflow-y: auto; padding: 15px 16px; }
       .tree-chat-empty { align-self: flex-start; max-width: 640px; padding: 10px 12px; border-radius: 5px 12px 12px; color: #74788d; background: #f5f4fa; font-size: .78rem; line-height: 1.55; }
       .tree-chat-bubble { max-width: min(78%, 680px); padding: 10px 12px; border-radius: 12px; color: #55596f; background: #f5f4fa; font-size: .78rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
       .tree-chat-bubble.user { align-self: flex-end; border-radius: 12px 5px 12px 12px; color: white; background: #7049e8; }
-      .tree-chat-form { display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px; border-top: 1px solid #f0eff5; background: #fcfbfe; }
+      .tree-chat-form { display: flex; flex: 0 0 auto; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid #f0eff5; background: #fcfbfe; }
       .tree-chat-input { min-height: 42px; max-height: 115px; flex: 1; resize: vertical; padding: 11px 12px; border: 1px solid #e6e3ee; border-radius: 10px; outline: none; color: var(--ink); background: white; font: inherit; font-size: .8rem; }
       .tree-chat-input:focus { border-color: #b7a5f2; box-shadow: 0 0 0 3px #7049e815; }
       .tree-chat-input::placeholder { color: #a0a2b1; }
       .tree-chat-send { min-height: 41px; padding: 0 15px; border: 0; border-radius: 10px; color: white; background: #7049e8; font-size: .78rem; font-weight: 750; }
       .tree-chat-send:hover:not(:disabled) { background: #5735c5; }
+      .tree-chat-toggle { display: none; min-height: 32px; flex: 0 0 auto; padding: 0 10px; border: 0; border-radius: 8px; color: #5d43bb; background: #f0ecff; font-size: .72rem; font-weight: 750; }
       .toast { position: fixed; right: 22px; bottom: 20px; z-index: 3; max-width: min(440px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid #f2d2d2; border-radius: 11px; color: #943d3d; background: white; box-shadow: 0 10px 35px #25203b20; font-size: .82rem; }
       .toast[hidden] { display: none; }
       @media (max-width: 850px) {
@@ -145,6 +164,18 @@
         .workspace { padding-right: 18px; padding-left: 18px; }
         .intro { grid-template-columns: 1fr; gap: 13px; }
         .progress-pill { justify-self: start; }
+      }
+      @media (max-width: 1050px) {
+        .content { display: block; padding-bottom: 88px; }
+        .learning-column { gap: 15px; }
+        .tree-coach { z-index: 5; top: auto; right: 12px; bottom: 10px; left: 12px; width: auto; height: auto; min-height: 0; max-height: min(68dvh, 560px); margin: 0; }
+        .tree-coach-head { min-height: 58px; padding: 10px 13px; }
+        .tree-coach-head > div { flex: 1; }
+        .tree-chat-toggle { display: inline-flex; align-items: center; justify-content: center; }
+        .tree-coach.is-collapsed .tree-chat-messages, .tree-coach.is-collapsed .tree-chat-form { display: none; }
+        .tree-coach.is-collapsed { height: 58px; max-height: none; box-shadow: 0 7px 28px #27214920; }
+        .tree-chat-messages { min-height: 110px; max-height: min(42dvh, 340px); }
+        .tree-chat-form { padding: 10px; }
       }
       @media (max-width: 620px) {
         .app-shell { grid-template-columns: 1fr; }
@@ -163,6 +194,13 @@
         .branch-row { gap: 14px; }
         .detail-card { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
         .detail-time { grid-row: 1; justify-self: start; }
+        .growth-card { min-height: 130px; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
+        .growth-art { min-height: 106px; }
+        .growth-plant { width: 82px; height: 100px; }
+        .growth-message { font-size: .72rem; }
+        .tree-coach { right: 8px; bottom: 8px; left: 8px; max-height: min(70dvh, 560px); }
+        .tree-coach-head { gap: 9px; }
+        .tree-coach-head p { font-size: .69rem; }
         .tree-chat-form { gap: 7px; padding: 10px; }
         .tree-chat-send { padding: 0 11px; }
         .tree-chat-messages { padding: 13px; }
@@ -197,51 +235,94 @@
           <div class="avatar" aria-label="Your learning space">Y</div>
         </div>
         <div class="content">
-          <section class="intro">
-            <div>
-              <p class="eyebrow">Learn with a little more direction</p>
-              <h1>Big goals, <span style="color:#7049e8">small branches.</span></h1>
-              <p class="intro-copy">Turn something you’re curious about into a learning path you can actually follow. Grow the map one topic at a time.</p>
-            </div>
-            <div class="progress-pill"><span class="progress-dot"></span><span id="progress-summary">Your progress is ready when you are</span></div>
-          </section>
-          <form class="create-card" id="create-form">
-            <label class="input-wrap" for="topic-input">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v6.6M7.5 10.8h6.6"/>
-              </svg>
-              <input id="topic-input" name="topic" maxlength="500" placeholder="What would you love to learn?  e.g. AI engineering" required>
-            </label>
-            <button class="primary-button" id="generate-button" type="submit"><span aria-hidden="true">✦</span> Grow my map</button>
-          </form>
-          <div class="error" id="page-error" role="alert"></div>
-          <section class="board" aria-labelledby="map-title">
-            <div class="board-head">
-              <div class="board-heading">
-                <h2 id="map-title">Your learning map</h2>
-                <span class="node-total" id="node-total">0 topics</span>
+          <div class="learning-column">
+            <section class="intro">
+              <div>
+                <p class="eyebrow">Learn with a little more direction</p>
+                <h1>Big goals, <span style="color:#7049e8">small branches.</span></h1>
+                <p class="intro-copy">Turn something you’re curious about into a learning path you can actually follow. Grow the map one topic at a time.</p>
               </div>
-              <div class="board-actions">
-                <button class="text-button" id="fit-map" type="button" title="Scroll map to the start">↔ &nbsp;Center map</button>
+              <div class="progress-pill"><span class="progress-dot"></span><span id="progress-summary">Your progress is ready when you are</span></div>
+            </section>
+            <section class="growth-card" aria-labelledby="growth-title">
+              <div class="growth-art">
+                <svg class="growth-plant stage-seed" id="growth-plant" viewBox="0 0 120 130" role="img" aria-labelledby="plant-title plant-description">
+                  <title id="plant-title">Your learning plant</title>
+                  <desc id="plant-description">A seed ready to grow as you complete learning topics.</desc>
+                  <path d="M17 111 Q60 101 103 111" fill="none" stroke="#9c7d52" stroke-width="4" stroke-linecap="round"/>
+                  <ellipse class="seed" cx="60" cy="106" rx="8" ry="5" fill="#a9743d" transform="rotate(-24 60 106)"/>
+                  <path class="sprout" d="M60 102 C57 90 61 80 60 67" fill="none" stroke="#64a95f" stroke-width="4" stroke-linecap="round"/>
+                  <path class="leaf" d="M60 84 C45 82 40 72 43 66 C53 67 60 74 60 84Z" fill="#89c96c"/>
+                  <path class="leaf" d="M60 76 C65 63 77 60 83 64 C79 74 69 79 60 76Z" fill="#5eae63"/>
+                  <path class="branch" d="M60 68 C56 57 57 47 60 37 M59 54 C49 49 45 42 46 36 M60 47 C69 43 73 37 74 31" fill="none" stroke="#4e9858" stroke-width="3.5" stroke-linecap="round"/>
+                  <ellipse class="branch" cx="43" cy="34" rx="10" ry="5" fill="#85c96c" transform="rotate(32 43 34)"/>
+                  <ellipse class="branch" cx="77" cy="29" rx="10" ry="5" fill="#67b667" transform="rotate(-28 77 29)"/>
+                  <circle class="canopy" cx="60" cy="28" r="13" fill="#74bf69"/>
+                  <circle class="canopy" cx="48" cy="36" r="10" fill="#8ccc70"/>
+                  <circle class="canopy" cx="72" cy="37" r="10" fill="#5dab62"/>
+                </svg>
               </div>
-            </div>
-            <div class="canvas" id="canvas">
-              <div class="empty-state">
-                <div>
-                  <div class="empty-illustration" aria-hidden="true">✳</div>
-                  <h3>Your next big thing starts here</h3>
-                  <p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p>
+              <div class="growth-copy">
+                <p class="growth-kicker" id="growth-kicker">Your learning garden</p>
+                <h2 id="growth-title">A seed for what’s next</h2>
+                <p class="growth-message" id="growth-message">Congratulations, you planted the seed — now water it regularly to grow.</p>
+                <div class="growth-meter-row">
+                  <span id="growth-count">0 of 0 topics learned</span>
+                  <span id="growth-percent">0%</span>
+                </div>
+                <div class="growth-progress" id="growth-progress" role="progressbar" aria-label="Learning topics completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="growth-progress-fill" id="growth-progress-fill"></div>
                 </div>
               </div>
-            </div>
-          </section>
-          <section class="tree-coach" aria-labelledby="tree-coach-title">
+            </section>
+            <form class="create-card" id="create-form">
+              <label class="input-wrap" for="topic-input">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                </svg>
+                <input id="topic-input" name="topic" maxlength="500" placeholder="What would you love to learn?  e.g. AI engineering" required>
+              </label>
+              <button class="primary-button" id="generate-button" type="submit"><span aria-hidden="true">✦</span> Grow my map</button>
+            </form>
+            <div class="error" id="page-error" role="alert"></div>
+            <section class="board" aria-labelledby="map-title">
+              <div class="board-head">
+                <div class="board-heading">
+                  <h2 id="map-title">Your learning map</h2>
+                  <span class="node-total" id="node-total">0 topics</span>
+                </div>
+                <div class="board-actions">
+                  <button class="text-button" id="fit-map" type="button" title="Scroll map to the start">↔ &nbsp;Center map</button>
+                </div>
+              </div>
+              <div class="canvas" id="canvas">
+                <div class="empty-state">
+                  <div>
+                    <div class="empty-illustration" aria-hidden="true">✳</div>
+                    <h3>Your next big thing starts here</h3>
+                    <p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="detail-card" id="detail-card" aria-live="polite" hidden>
+              <div>
+                <p class="detail-kicker">A little more about this topic</p>
+                <h3 id="detail-title"></h3>
+                <p class="detail-copy" id="detail-description"></p>
+                <div class="resources" id="resource-list"></div>
+              </div>
+              <div class="detail-time" id="detail-time"></div>
+            </section>
+          </div>
+          <section class="tree-coach is-collapsed" id="tree-coach" aria-labelledby="tree-coach-title">
             <header class="tree-coach-head">
               <span class="tree-coach-icon" aria-hidden="true">✦</span>
               <div>
                 <h2 id="tree-coach-title">Customize this learning map</h2>
                 <p>Ask to add a topic where it fits, or remove a path you no longer need.</p>
               </div>
+              <button class="tree-chat-toggle" id="tree-chat-toggle" type="button" aria-expanded="false" aria-controls="tree-chat-messages tree-chat-form">Open chat</button>
             </header>
             <div class="tree-chat-messages" id="tree-chat-messages" aria-live="polite">
               <div class="tree-chat-empty">Choose a learning map, then tell me what you’d like to change.</div>
@@ -250,15 +331,6 @@
               <textarea class="tree-chat-input" id="tree-chat-input" maxlength="8000" rows="1" placeholder="e.g. Add feature stores to the most relevant part of this map…" aria-label="Describe a change to this learning map" required></textarea>
               <button class="tree-chat-send" id="tree-chat-send" type="submit">Send</button>
             </form>
-          </section>
-          <section class="detail-card" id="detail-card" aria-live="polite" hidden>
-            <div>
-              <p class="detail-kicker">A little more about this topic</p>
-              <h3 id="detail-title"></h3>
-              <p class="detail-copy" id="detail-description"></p>
-              <div class="resources" id="resource-list"></div>
-            </div>
-            <div class="detail-time" id="detail-time"></div>
           </section>
         </div>
       </main>
@@ -285,6 +357,9 @@
       const treeChatInput = document.querySelector("#tree-chat-input");
       const treeChatSend = document.querySelector("#tree-chat-send");
       const treeChatMessages = document.querySelector("#tree-chat-messages");
+      const treeCoach = document.querySelector("#tree-coach");
+      const treeChatToggle = document.querySelector("#tree-chat-toggle");
+      const mobileChatMedia = window.matchMedia("(max-width: 1050px)");
       let trees = [];
       let activeTreeId = null;
       let selectedNode = null;
@@ -292,6 +367,7 @@
       let treeChatTreeId = null;
       let treeChatReady = false;
       let treeChatBusy = false;
+      let mobileChatCollapsed = true;
       let toastTimer;
 
       function requestOptions(body) {
@@ -320,7 +396,59 @@
       function progressFor(tree) {
         const nodes = flatten(tree.nodes);
         const completed = nodes.filter((node) => node.done).length;
-        return { total: nodes.length, completed };
+        const expandedBranches = nodes.filter((node) => node.children_generated).length;
+        return { total: nodes.length, completed, expandedBranches };
+      }
+
+      function renderGrowth(tree) {
+        const progress = tree ? progressFor(tree) : { total: 0, completed: 0, expandedBranches: 0 };
+        const percent = progress.total
+          ? Math.round((progress.completed / progress.total) * 100)
+          : 0;
+        let stage = "seed";
+        let title = "A seed for what’s next";
+        let message = "Congratulations, you planted the seed — now water it regularly to grow.";
+
+        if (progress.completed > 0 && percent <= 25) {
+          stage = "sprout";
+          title = "Your first sprout is up!";
+          message = "You’ve started growing your knowledge. Keep learning and your plant will grow with you.";
+        } else if (percent > 25 && percent <= 50) {
+          stage = "growing";
+          title = "Taking root";
+          message = "You’re building a strong foundation. A little more learning will grow new leaves.";
+        } else if (percent > 50 && percent < 100) {
+          stage = "branching";
+          title = "Look how you’ve grown";
+          message = "Your learning is branching out. Keep going to help your tree flourish.";
+        } else if (percent === 100 && progress.total > 0) {
+          stage = "flourishing";
+          title = "Your learning tree is flourishing!";
+          message = "You completed every topic in this map. Celebrate your growth, then plant a new seed.";
+        }
+
+        const plant = document.querySelector("#growth-plant");
+        plant.setAttribute("class", `growth-plant stage-${stage}`);
+        plant.querySelector("#plant-description").textContent =
+          `${title} ${progress.completed} of ${progress.total} learning topics completed.`;
+        document.querySelector("#growth-title").textContent = title;
+        document.querySelector("#growth-message").textContent = message;
+        document.querySelector("#growth-count").textContent =
+          `${progress.completed} of ${progress.total} topics learned · ${progress.expandedBranches} ${progress.expandedBranches === 1 ? "branch" : "branches"} explored`;
+        document.querySelector("#growth-percent").textContent = `${percent}%`;
+        const progressBar = document.querySelector("#growth-progress");
+        progressBar.setAttribute("aria-valuenow", String(percent));
+        document.querySelector("#growth-progress-fill").style.width = `${percent}%`;
+      }
+
+      function renderChatRailState() {
+        const isMobile = mobileChatMedia.matches;
+        treeCoach.classList.toggle("is-collapsed", isMobile && mobileChatCollapsed);
+        treeChatToggle.setAttribute(
+          "aria-expanded",
+          String(isMobile && !mobileChatCollapsed)
+        );
+        treeChatToggle.textContent = mobileChatCollapsed ? "Open chat" : "Close chat";
       }
 
       function showError(message) {
@@ -367,6 +495,7 @@
       }
 
       function renderTreeChat() {
+        renderChatRailState();
         treeChatMessages.replaceChildren();
         if (!activeTreeId) {
           const empty = document.createElement("div");
@@ -566,6 +695,7 @@
         renderSidebar();
         renderTreeChat();
         const tree = trees.find((item) => item.id === activeTreeId);
+        renderGrowth(tree);
         if (!tree) {
           canvas.innerHTML = `<div class="empty-state"><div><div class="empty-illustration" aria-hidden="true">✳</div><h3>Your next big thing starts here</h3><p>Type a subject above and we’ll sketch the first branches of your learning map. Click any topic to grow it further.</p></div></div>`;
           document.querySelector("#map-title").textContent = "Your learning map";
@@ -730,6 +860,17 @@
         event.preventDefault();
         const message = treeChatInput.value.trim();
         if (message) sendTreeChat(message);
+      });
+
+      treeChatToggle.addEventListener("click", () => {
+        mobileChatCollapsed = !mobileChatCollapsed;
+        renderChatRailState();
+        if (!mobileChatCollapsed) treeChatInput.focus();
+      });
+
+      mobileChatMedia.addEventListener("change", (event) => {
+        mobileChatCollapsed = event.matches;
+        renderChatRailState();
       });
 
       document.querySelector("#new-tree").addEventListener("click", () => {
