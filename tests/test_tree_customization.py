@@ -25,12 +25,99 @@ def topic(title):
     }
 
 
+def response_client(content):
+    return SimpleNamespace(
+        chat=SimpleNamespace(
+            completions=SimpleNamespace(
+                create=lambda **kwargs: SimpleNamespace(
+                    choices=[
+                        SimpleNamespace(
+                            message=SimpleNamespace(content=content)
+                        )
+                    ]
+                )
+            )
+        )
+    )
+
+
 def create_tree(session_id="learner-a"):
     return db.create_learning_tree(
         session_id,
         "Machine learning",
         [topic("Python fundamentals"), topic("ML fundamentals")],
     )
+
+
+def test_generate_topics_validates_and_normalizes_output(monkeypatch):
+    generated_topics = [
+        topic("Python fundamentals"),
+        topic("Data structures"),
+        topic("Functions"),
+    ]
+    generated_topics[0]["title"] = "  Python fundamentals  "
+    content = json.dumps({"topics": generated_topics})
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    result = agent.generate_topics("AI engineering")
+
+    assert result == [
+        topic("Python fundamentals"),
+        topic("Data structures"),
+        topic("Functions"),
+    ]
+
+
+def test_generate_topics_rejects_missing_required_fields(monkeypatch):
+    generated_topic = topic("Python fundamentals")
+    del generated_topic["description"]
+    content = json.dumps(
+        {
+            "topics": [
+                generated_topic,
+                topic("Data structures"),
+                topic("Functions"),
+            ]
+        }
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(ValueError, match="topics.0.description: missing"):
+        agent.generate_topics("AI engineering")
+
+
+def test_generate_topics_rejects_too_few_topics(monkeypatch):
+    content = json.dumps(
+        {"topics": [topic("Python fundamentals"), topic("Data structures")]}
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(ValueError, match="topics: too_short"):
+        agent.generate_topics("AI engineering")
+
+
+@pytest.mark.parametrize(
+    "invalid_resource_url",
+    ["", "ftp://example.com/resource", "https:///missing-host"],
+)
+def test_generate_topics_rejects_invalid_resource_urls(
+    monkeypatch, invalid_resource_url
+):
+    generated_topic = topic("Python fundamentals")
+    generated_topic["resources"][0]["url"] = invalid_resource_url
+    content = json.dumps(
+        {
+            "topics": [
+                generated_topic,
+                topic("Data structures"),
+                topic("Functions"),
+            ]
+        }
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(ValueError, match="invalid topic list"):
+        agent.generate_topics("AI engineering")
 
 
 def test_add_topic_stores_complete_intermediate_path_and_rejects_other_session(
@@ -152,6 +239,66 @@ def test_tree_chat_applies_agent_path_and_persists_conversation(
         result["reply"],
     ]
     assert len(result["tree"]["nodes"][1]["children"]) == 1
+
+
+def test_tree_chat_rejects_missing_action_field(monkeypatch, tmp_path):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    content = json.dumps({"reply": "I can help with that."})
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(ValueError, match="action: missing"):
+        agent.customize_tree("learner-a", tree_id, "Add a topic.")
+
+
+def test_tree_chat_rejects_unknown_action_type(monkeypatch, tmp_path):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    content = json.dumps(
+        {
+            "reply": "I will update the map.",
+            "action": {"type": "rename_topic"},
+        }
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(ValueError, match="invalid edit response"):
+        agent.customize_tree("learner-a", tree_id, "Rename a topic.")
+
+
+def test_tree_chat_rejects_overlong_add_path(monkeypatch, tmp_path):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    content = json.dumps(
+        {
+            "reply": "I will add that topic.",
+            "action": {
+                "type": "add_topic",
+                "parent_path": ["Topic"] * 21,
+                "intermediate_topics": [],
+                "topic": topic("New topic"),
+            },
+        }
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    with pytest.raises(
+        ValueError, match="action.add_topic.parent_path: too_long"
+    ):
+        agent.customize_tree("learner-a", tree_id, "Add a topic.")
+
+
+def test_tree_chat_accepts_explicit_null_action(monkeypatch, tmp_path):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    content = json.dumps(
+        {"reply": "I can help with that.", "action": None}
+    )
+    monkeypatch.setattr(agent, "_client", lambda: response_client(content))
+
+    result = agent.customize_tree("learner-a", tree_id, "Explain this topic.")
+
+    assert result["action"] is None
 
 
 def test_tree_chat_rejects_untrusted_or_invalid_model_paths(monkeypatch, tmp_path):

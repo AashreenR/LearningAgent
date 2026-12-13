@@ -1,10 +1,11 @@
 import json
 import logging
 import time
-from typing import Any
+from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
 
 from openai import OpenAI
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 import db
 import tools as app_tools
@@ -12,6 +13,60 @@ from config import settings
 
 logger = logging.getLogger(__name__)
 MAX_ITERATIONS = 6
+
+
+class _StructuredOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class _ResourceOutput(_StructuredOutput):
+    title: str = Field(min_length=1)
+    url: str = Field(min_length=1)
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, value: str) -> str:
+        parsed_url = urlparse(value)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+            raise ValueError("resource URL must use http or https")
+        return value
+
+
+class _TopicOutput(_StructuredOutput):
+    title: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    estimated_time: str = Field(min_length=1)
+    resources: list[_ResourceOutput] = Field(min_length=1, max_length=4)
+
+
+class _GeneratedTopicsOutput(_StructuredOutput):
+    topics: list[_TopicOutput] = Field(min_length=3, max_length=5)
+
+
+_NonEmptyPathPart = Annotated[str, Field(min_length=1)]
+
+
+class _AddTopicAction(_StructuredOutput):
+    type: Literal["add_topic"]
+    parent_path: list[_NonEmptyPathPart] = Field(max_length=20)
+    intermediate_topics: list[_TopicOutput] = Field(max_length=5)
+    topic: _TopicOutput
+
+
+class _RemovePathAction(_StructuredOutput):
+    type: Literal["remove_path"]
+    path: list[_NonEmptyPathPart] = Field(min_length=1, max_length=20)
+
+
+_TreeAction = Annotated[
+    _AddTopicAction | _RemovePathAction, Field(discriminator="type")
+]
+
+
+class _TreeEditOutput(_StructuredOutput):
+    reply: str = Field(min_length=1)
+    action: _TreeAction | None
+
 
 SYSTEM_PROMPT = """You are a friendly, practical AI learning coach.
 Ask at most 1-2 short questions to learn the user's goal, current level, and
@@ -95,6 +150,14 @@ def _run_tool(name: str, arguments: dict[str, Any]) -> Any:
     if function is None:
         raise ValueError(f"unknown tool: {name}")
     return function(**arguments)
+
+
+def _validation_summary(error: ValidationError) -> str:
+    return "; ".join(
+        f"{'.'.join(str(part) for part in issue['loc']) or 'response'}: "
+        f"{issue['type']}"
+        for issue in error.errors(include_input=False)
+    )
 
 
 def chat(session_id: str, message: str) -> str:
@@ -181,90 +244,14 @@ def generate_topics(topic: str, context: str = "") -> list[dict[str, Any]]:
     content = response.choices[0].message.content
     if not content:
         raise ValueError("The learning coach returned an empty topic list.")
-    payload = json.loads(content)
-    topics = payload.get("topics") if isinstance(payload, dict) else None
-    if not isinstance(topics, list) or not 3 <= len(topics) <= 5:
-        raise ValueError("The learning coach returned an invalid topic list.")
-
-    normalized: list[dict[str, Any]] = []
-    for item in topics:
-        normalized.append(_normalize_topic(item))
-    return normalized
-
-
-def _normalize_topic(item: Any) -> dict[str, Any]:
-    if not isinstance(item, dict):
-        raise ValueError("The learning coach returned an invalid topic.")
-    title = item.get("title")
-    description = item.get("description")
-    estimated_time = item.get("estimated_time")
-    resources = item.get("resources")
-    if not all(
-        isinstance(value, str) and value.strip()
-        for value in (title, description, estimated_time)
-    ):
-        raise ValueError("A generated topic is missing its title or details.")
-    if not isinstance(resources, list) or not 1 <= len(resources) <= 4:
-        raise ValueError(f"Topic '{title}' has an invalid resource list.")
-    clean_resources = []
-    for resource in resources:
-        if not isinstance(resource, dict):
-            raise ValueError(f"Topic '{title}' has an invalid resource.")
-        resource_title = resource.get("title")
-        url = resource.get("url")
-        parsed_url = urlparse(url) if isinstance(url, str) else None
-        if (
-            not isinstance(resource_title, str)
-            or not resource_title.strip()
-            or parsed_url is None
-            or parsed_url.scheme not in {"http", "https"}
-            or not parsed_url.netloc
-        ):
-            raise ValueError(f"Topic '{title}' has an invalid resource URL.")
-        clean_resources.append({"title": resource_title.strip(), "url": url.strip()})
-    return {
-        "title": title.strip(),
-        "description": description.strip(),
-        "estimated_time": estimated_time.strip(),
-        "resources": clean_resources,
-    }
-
-
-def _validate_tree_action(action: Any) -> dict[str, Any] | None:
-    if action is None:
-        return None
-    if not isinstance(action, dict):
-        raise ValueError("The learning coach returned an invalid tree edit.")
-    action_type = action.get("type")
-    if action_type == "add_topic":
-        parent_path = action.get("parent_path")
-        intermediates = action.get("intermediate_topics")
-        if (
-            not isinstance(parent_path, list)
-            or len(parent_path) > 20
-            or not all(isinstance(part, str) and part.strip() for part in parent_path)
-        ):
-            raise ValueError("The learning coach returned an invalid insertion path.")
-        if not isinstance(intermediates, list) or len(intermediates) > 5:
-            raise ValueError("The learning coach returned an invalid intermediate path.")
-        return {
-            "type": action_type,
-            "parent_path": [part.strip() for part in parent_path],
-            "intermediate_topics": [
-                _normalize_topic(item) for item in intermediates
-            ],
-            "topic": _normalize_topic(action.get("topic")),
-        }
-    if action_type == "remove_path":
-        path = action.get("path")
-        if (
-            not isinstance(path, list)
-            or not 1 <= len(path) <= 20
-            or not all(isinstance(part, str) and part.strip() for part in path)
-        ):
-            raise ValueError("The learning coach returned an invalid removal path.")
-        return {"type": action_type, "path": [part.strip() for part in path]}
-    raise ValueError("The learning coach returned an unsupported tree edit.")
+    try:
+        parsed_output = _GeneratedTopicsOutput.model_validate_json(content)
+    except ValidationError as error:
+        summary = _validation_summary(error)
+        raise ValueError(
+            f"The learning coach returned an invalid topic list ({summary})."
+        ) from None
+    return [topic.model_dump() for topic in parsed_output.topics]
 
 
 def customize_tree(
@@ -316,30 +303,32 @@ def customize_tree(
     content = response.choices[0].message.content
     if not content:
         raise ValueError("The learning coach returned an empty edit.")
-    payload = json.loads(content)
-    if not isinstance(payload, dict) or not isinstance(payload.get("reply"), str):
-        raise ValueError("The learning coach returned an invalid edit response.")
-    reply = payload["reply"].strip()
-    if not reply:
-        raise ValueError("The learning coach returned an empty reply.")
-    action = _validate_tree_action(payload.get("action"))
+    try:
+        parsed_output = _TreeEditOutput.model_validate_json(content)
+    except ValidationError as error:
+        summary = _validation_summary(error)
+        raise ValueError(
+            f"The learning coach returned an invalid edit response ({summary})."
+        ) from None
+    reply = parsed_output.reply
+    action = parsed_output.action
     action_result: dict[str, Any] | None = None
 
-    if action is not None and action["type"] == "add_topic":
+    if isinstance(action, _AddTopicAction):
         path = db.add_learning_topic_path(
             tree_id,
             session_id,
-            action["parent_path"],
-            action["intermediate_topics"],
-            action["topic"],
+            action.parent_path,
+            [topic.model_dump() for topic in action.intermediate_topics],
+            action.topic.model_dump(),
         )
         action_result = {"type": "add_topic", "path": path}
         reply += "\n\nAdded learning path: " + " → ".join(
             part["title"] for part in path
         )
-    elif action is not None:
+    elif isinstance(action, _RemovePathAction):
         path = db.remove_learning_topic_path(
-            tree_id, session_id, action["path"]
+            tree_id, session_id, action.path
         )
         action_result = {
             "type": "remove_path",
