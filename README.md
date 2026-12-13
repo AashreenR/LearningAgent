@@ -56,6 +56,8 @@ The agent and its OpenAI-compatible model calls are instrumented with LangSmith.
 
 Inputs and outputs are hidden by default (`LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true`) to avoid sending learning goals, map contents, or chat messages to LangSmith. Run names, timing, and thread metadata remain available. Change those settings only if you intend to store request and response contents in LangSmith.
 
+Traces include `trigger` metadata (`create`, `expand`, or `deeper`) for topic generation and `action_type` metadata (`add`, `remove`, or `none`) for tree customization, so you can filter runs by the operation performed.
+
 Start the app:
 
 ```bash

@@ -127,7 +127,7 @@ def create_learning_tree(request: TreeRequest) -> dict:
         with tracing_context(
             metadata={"thread_id": _trace_thread_id(request.session_id)}
         ):
-            topics = agent.generate_topics(topic)
+            topics = agent.generate_topics(topic, trigger="create")
         tree_id = db.create_learning_tree(request.session_id, topic, topics)
         tree = db.get_learning_tree(tree_id, request.session_id)
         if tree is None:
@@ -149,7 +149,9 @@ def expand_learning_node(node_id: int, request: NodeRequest) -> dict:
                 metadata={"thread_id": _trace_thread_id(request.session_id)}
             ):
                 topics = agent.generate_topics(
-                    node["title"], f"{node['topic']} → {node['title']}"
+                    node["title"],
+                    f"{node['topic']} → {node['title']}",
+                    trigger="expand",
                 )
             if not db.add_learning_children(node_id, topics):
                 raise RuntimeError("The learning topic could not be updated.")
@@ -172,7 +174,9 @@ def create_deeper_tree(node_id: int, request: NodeRequest) -> dict:
             metadata={"thread_id": _trace_thread_id(request.session_id)}
         ):
             topics = agent.generate_topics(
-                node["title"], f"{node['topic']} → {node['title']}"
+                node["title"],
+                f"{node['topic']} → {node['title']}",
+                trigger="deeper",
             )
         tree_id = db.create_learning_tree(
             request.session_id, node["title"], topics

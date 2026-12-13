@@ -103,6 +103,23 @@ def test_generate_topics_validates_and_normalizes_output(monkeypatch):
     ]
 
 
+@pytest.mark.parametrize("trigger", ["create", "expand", "deeper"])
+def test_generate_topics_adds_trigger_metadata(monkeypatch, trigger):
+    generated_topics = [topic("Python"), topic("Data structures"), topic("Functions")]
+    monkeypatch.setattr(
+        agent,
+        "_client",
+        lambda: response_client(json.dumps({"topics": generated_topics})),
+    )
+    metadata = {}
+    run_tree = SimpleNamespace(add_metadata=metadata.update)
+    monkeypatch.setattr(agent, "get_current_run_tree", lambda: run_tree)
+
+    agent.generate_topics("AI engineering", trigger=trigger)
+
+    assert metadata == {"trigger": trigger}
+
+
 def test_generate_topics_rejects_missing_required_fields(monkeypatch):
     generated_topic = topic("Python fundamentals")
     del generated_topic["description"]
@@ -336,6 +353,46 @@ def test_tree_chat_accepts_explicit_null_action(monkeypatch, tmp_path):
     assert result["action"] is None
 
 
+@pytest.mark.parametrize(
+    ("action", "expected_action_type"),
+    [
+        (None, "none"),
+        (
+            {
+                "type": "add_topic",
+                "parent_path": [],
+                "intermediate_topics": [],
+                "topic": topic("New topic"),
+            },
+            "add",
+        ),
+        (
+            {"type": "remove_path", "path": ["Python fundamentals"]},
+            "remove",
+        ),
+    ],
+)
+def test_tree_chat_adds_action_type_metadata(
+    monkeypatch, tmp_path, action, expected_action_type
+):
+    setup_database(monkeypatch, tmp_path)
+    tree_id = create_tree()
+    monkeypatch.setattr(
+        agent,
+        "_client",
+        lambda: response_client(
+            json.dumps({"reply": "I updated the learning map.", "action": action})
+        ),
+    )
+    metadata = {}
+    run_tree = SimpleNamespace(add_metadata=metadata.update)
+    monkeypatch.setattr(agent, "get_current_run_tree", lambda: run_tree)
+
+    agent.customize_tree("learner-a", tree_id, "Update the learning map.")
+
+    assert metadata == {"action_type": expected_action_type}
+
+
 def test_tree_chat_rejects_untrusted_or_invalid_model_paths(monkeypatch, tmp_path):
     setup_database(monkeypatch, tmp_path)
     tree_id = create_tree()
@@ -418,3 +475,39 @@ def test_tree_chat_api_validates_session_and_returns_updated_map(monkeypatch, tm
     assert history.status_code == 200
     assert history.json() == []
     assert unauthorized.status_code == 404
+
+
+@pytest.mark.parametrize(
+    ("operation", "expected_trigger"),
+    [("create", "create"), ("expand", "expand"), ("deeper", "deeper")],
+)
+def test_tree_generation_endpoints_set_trigger(
+    monkeypatch, tmp_path, operation, expected_trigger
+):
+    setup_database(monkeypatch, tmp_path)
+    calls = []
+
+    def fake_generate_topics(topic_name, context="", *, trigger):
+        calls.append((topic_name, context, trigger))
+        return [topic("Python"), topic("Data structures"), topic("Functions")]
+
+    monkeypatch.setattr(agent, "generate_topics", fake_generate_topics)
+
+    with TestClient(main.app) as client:
+        if operation == "create":
+            response = client.post(
+                "/trees",
+                json={"session_id": "learner-a", "topic": "AI engineering"},
+            )
+        else:
+            tree_id = create_tree()
+            tree = db.get_learning_tree(tree_id, "learner-a")
+            assert tree is not None
+            node_id = tree["nodes"][0]["id"]
+            response = client.post(
+                f"/nodes/{node_id}/{operation}",
+                json={"session_id": "learner-a"},
+            )
+
+    assert response.status_code == 200
+    assert calls[-1][2] == expected_trigger

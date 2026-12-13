@@ -5,6 +5,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
+from langsmith import traceable
+
 DB_PATH = Path(__file__).with_name("learning_coach.db")
 
 
@@ -417,7 +419,7 @@ def _resolve_node_path(
         raise ValueError("A learning path must contain at least one topic")
     return parent_id, resolved
 
-
+@traceable(run_type="tool")
 def add_learning_topic_path(
     tree_id: int,
     session_id: str,
@@ -484,7 +486,7 @@ def add_learning_topic_path(
             resolved.append({"id": parent_id, "title": item["title"]})
     return resolved
 
-
+@traceable(run_type="tool")
 def remove_learning_topic_path(
     tree_id: int, session_id: str, path: list[str]
 ) -> list[dict[str, Any]]:

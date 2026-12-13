@@ -4,7 +4,7 @@ import time
 from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
 
-from langsmith import traceable
+from langsmith import get_current_run_tree, traceable
 from langsmith.wrappers import wrap_openai
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -165,6 +165,12 @@ def _validation_summary(error: ValidationError) -> str:
     )
 
 
+def _add_trace_metadata(metadata: dict[str, str]) -> None:
+    run_tree = get_current_run_tree()
+    if run_tree is not None:
+        run_tree.add_metadata(metadata)
+
+
 @traceable(name="legacy_plan_chat")
 def chat(session_id: str, message: str) -> str:
     client = _client()
@@ -223,7 +229,13 @@ def chat(session_id: str, message: str) -> str:
 
 
 @traceable(name="generate_learning_topics")
-def generate_topics(topic: str, context: str = "") -> list[dict[str, Any]]:
+def generate_topics(
+    topic: str,
+    context: str = "",
+    *,
+    trigger: Literal["create", "expand", "deeper"] = "create",
+) -> list[dict[str, Any]]:
+    _add_trace_metadata({"trigger": trigger})
     client = _client()
     response = client.chat.completions.create(
         model=settings.llm_model,
@@ -320,6 +332,14 @@ def customize_tree(
         ) from None
     reply = parsed_output.reply
     action = parsed_output.action
+    if isinstance(action, _AddTopicAction):
+        action_type = "add"
+    elif isinstance(action, _RemovePathAction):
+        action_type = "remove"
+    else:
+        action_type = "none"
+    _add_trace_metadata({"action_type": action_type})
+
     action_result: dict[str, Any] | None = None
 
     if isinstance(action, _AddTopicAction):
