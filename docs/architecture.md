@@ -26,10 +26,12 @@ flowchart LR
     end
 
     provider["OpenAI-compatible<br>chat-completions provider"]
+    langsmith["LangSmith<br>agent traces"]
     compose["Dockerfile + Docker Compose<br>build and run the app"]
 
     ui -->|"JSON API requests / responses"| api
     agent <-->|"generate topics and propose map edits"| provider
+    agent -->|"redacted traces and thread metadata"| langsmith
     compose -.->|"packages and launches"| api
 ```
 
@@ -40,6 +42,7 @@ flowchart LR
 3. Generating a map, expanding a topic, starting a deeper map, or customizing a map invokes the workflow in `agent.py`. It calls the configured OpenAI-compatible provider when it needs generated content, validates the response, and saves accepted changes through `db.py`.
 4. The API returns JSON, and the browser redraws the map, resources, progress plant, or chat messages.
 5. The retained plan-chat endpoint uses `tools.py` for its plan actions; those tools also access SQLite through `db.py`.
+6. When enabled with a valid API key, LangSmith records nested agent and model runs. Trace inputs and outputs are hidden by default; thread metadata and timings remain available.
 
 ## Deployment and storage
 

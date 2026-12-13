@@ -49,6 +49,41 @@ def create_tree(session_id="learner-a"):
     )
 
 
+def test_trace_thread_id_is_stable_and_does_not_expose_session_id():
+    session_id = "private-session-id"
+
+    session_thread = main._trace_thread_id(session_id)
+
+    assert session_thread == main._trace_thread_id(session_id)
+    assert session_id not in session_thread
+    assert session_thread != main._trace_thread_id(session_id, tree_id=1)
+
+
+def test_agent_openai_client_is_wrapped_for_langsmith(monkeypatch):
+    openai_client = object()
+    wrapped_client = object()
+    wrapped_inputs = []
+    monkeypatch.setattr(
+        agent,
+        "settings",
+        SimpleNamespace(
+            llm_api_key="test-key",
+            llm_model="test-model",
+            llm_base_url="https://example.com/v1",
+        ),
+    )
+    monkeypatch.setattr(agent, "OpenAI", lambda **kwargs: openai_client)
+
+    def wrap_openai_client(client):
+        wrapped_inputs.append(client)
+        return wrapped_client
+
+    monkeypatch.setattr(agent, "wrap_openai", wrap_openai_client)
+
+    assert agent._client() is wrapped_client
+    assert wrapped_inputs == [openai_client]
+
+
 def test_generate_topics_validates_and_normalizes_output(monkeypatch):
     generated_topics = [
         topic("Python fundamentals"),

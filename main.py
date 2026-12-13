@@ -1,3 +1,4 @@
+import hashlib
 import logging
 import sys
 import time
@@ -6,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
+from langsmith import tracing_context
 from pydantic import BaseModel, Field
 
 import agent
@@ -20,6 +22,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 INDEX_FILE = Path(__file__).with_name("index.html")
+
+
+def _trace_thread_id(session_id: str, tree_id: int | None = None) -> str:
+    scope = f"{session_id}:tree:{tree_id}" if tree_id is not None else session_id
+    return hashlib.sha256(scope.encode("utf-8")).hexdigest()
 
 
 @asynccontextmanager
@@ -82,7 +89,10 @@ def health() -> dict[str, str]:
 @app.post("/chat")
 def post_chat(request: ChatRequest) -> dict[str, str]:
     try:
-        return {"reply": agent.chat(request.session_id, request.message)}
+        with tracing_context(
+            metadata={"thread_id": _trace_thread_id(request.session_id)}
+        ):
+            return {"reply": agent.chat(request.session_id, request.message)}
     except Exception as error:
         logger.exception("Chat request failed")
         raise HTTPException(status_code=502, detail=str(error)) from error
@@ -114,7 +124,10 @@ def create_learning_tree(request: TreeRequest) -> dict:
     if not topic:
         raise HTTPException(status_code=422, detail="Topic must not be empty")
     try:
-        topics = agent.generate_topics(topic)
+        with tracing_context(
+            metadata={"thread_id": _trace_thread_id(request.session_id)}
+        ):
+            topics = agent.generate_topics(topic)
         tree_id = db.create_learning_tree(request.session_id, topic, topics)
         tree = db.get_learning_tree(tree_id, request.session_id)
         if tree is None:
@@ -132,9 +145,12 @@ def expand_learning_node(node_id: int, request: NodeRequest) -> dict:
         raise HTTPException(status_code=404, detail="Learning topic not found")
     if not node["children_generated"]:
         try:
-            topics = agent.generate_topics(
-                node["title"], f"{node['topic']} → {node['title']}"
-            )
+            with tracing_context(
+                metadata={"thread_id": _trace_thread_id(request.session_id)}
+            ):
+                topics = agent.generate_topics(
+                    node["title"], f"{node['topic']} → {node['title']}"
+                )
             if not db.add_learning_children(node_id, topics):
                 raise RuntimeError("The learning topic could not be updated.")
         except Exception as error:
@@ -152,9 +168,12 @@ def create_deeper_tree(node_id: int, request: NodeRequest) -> dict:
     if node is None:
         raise HTTPException(status_code=404, detail="Learning topic not found")
     try:
-        topics = agent.generate_topics(
-            node["title"], f"{node['topic']} → {node['title']}"
-        )
+        with tracing_context(
+            metadata={"thread_id": _trace_thread_id(request.session_id)}
+        ):
+            topics = agent.generate_topics(
+                node["title"], f"{node['topic']} → {node['title']}"
+            )
         tree_id = db.create_learning_tree(
             request.session_id, node["title"], topics
         )
@@ -190,9 +209,9 @@ def customize_learning_tree(tree_id: int, request: TreeChatRequest) -> dict:
     if not message:
         raise HTTPException(status_code=422, detail="Message must not be empty")
     try:
-        return agent.customize_tree(
-            request.session_id, tree_id, message
-        )
+        thread_id = _trace_thread_id(request.session_id, tree_id)
+        with tracing_context(metadata={"thread_id": thread_id}):
+            return agent.customize_tree(request.session_id, tree_id, message)
     except Exception as error:
         logger.exception("Learning tree customization failed tree_id=%d", tree_id)
         raise HTTPException(status_code=502, detail=str(error)) from error

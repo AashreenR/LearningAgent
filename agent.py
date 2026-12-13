@@ -4,6 +4,8 @@ import time
 from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
 
+from langsmith import traceable
+from langsmith.wrappers import wrap_openai
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
@@ -137,9 +139,12 @@ TOOL_DEFINITIONS = [
 def _client() -> OpenAI:
     if not settings.llm_api_key or not settings.llm_model:
         raise RuntimeError("Set LLM_API_KEY and LLM_MODEL in your .env file.")
-    return OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
+    return wrap_openai(
+        OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
+    )
 
 
+@traceable(name="execute_plan_tool", run_type="tool")
 def _run_tool(name: str, arguments: dict[str, Any]) -> Any:
     functions = {
         "create_plan": app_tools.create_plan,
@@ -160,6 +165,7 @@ def _validation_summary(error: ValidationError) -> str:
     )
 
 
+@traceable(name="legacy_plan_chat")
 def chat(session_id: str, message: str) -> str:
     client = _client()
     db.init_db()
@@ -216,6 +222,7 @@ def chat(session_id: str, message: str) -> str:
     return reply
 
 
+@traceable(name="generate_learning_topics")
 def generate_topics(topic: str, context: str = "") -> list[dict[str, Any]]:
     client = _client()
     response = client.chat.completions.create(
@@ -254,6 +261,7 @@ def generate_topics(topic: str, context: str = "") -> list[dict[str, Any]]:
     return [topic.model_dump() for topic in parsed_output.topics]
 
 
+@traceable(name="customize_learning_tree")
 def customize_tree(
     session_id: str, tree_id: int, message: str
 ) -> dict[str, Any]:

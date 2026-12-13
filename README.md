@@ -50,6 +50,12 @@ cp .env.example .env
 
 Set `LLM_API_KEY` and `LLM_MODEL` in `.env`. `LLM_BASE_URL` defaults to Groq's OpenAI-compatible API URL; change it if you use another compatible provider.
 
+### LangSmith tracing
+
+The agent and its OpenAI-compatible model calls are instrumented with LangSmith. The defaults are `LANGSMITH_ENDPOINT=https://api.smith.langchain.com`, `LANGSMITH_AGENT_ID=learning-agent`, and `LANGSMITH_AGENT_ENVIRONMENT=local`. Add a valid `LANGSMITH_API_KEY` to `.env` and set `LANGSMITH_TRACING=true` to send traces. Tracing defaults to off when no API key is present. Ensure the `learning-agent` agent exists in the workspace for that key.
+
+Inputs and outputs are hidden by default (`LANGSMITH_HIDE_INPUTS=true` and `LANGSMITH_HIDE_OUTPUTS=true`) to avoid sending learning goals, map contents, or chat messages to LangSmith. Run names, timing, and thread metadata remain available. Change those settings only if you intend to store request and response contents in LangSmith.
+
 Start the app:
 
 ```bash
