@@ -1,0 +1,215 @@
+{
+  "topic": "Neuroscience",
+  "nodes": [
+    {
+      "title": "Foundations of Neuroscience",
+      "description": "Learn basic neuroanatomy, neuron function, and key terminology to build a solid base for advanced study.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "Khan Academy – Nervous System",
+          "url": "https://www.khanacademy.org/science/biology/human-biology/nervous-system"
+        },
+        {
+          "title": "Neuroscience Online (UTHealth)",
+          "url": "https://nba.uth.edu/neuroscience-online/"
+        },
+        {
+          "title": "BrainFacts.org – Brain Basics",
+          "url": "https://www.brainfacts.org/brain-anatomy-and-function/anatomy"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Cellular & Molecular Neuroscience",
+      "description": "Explore how neurons communicate, ion channel physiology, synaptic transmission, and neuropharmacology.",
+      "estimated_time": "5 weeks",
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare – Intro to Neuroscience",
+          "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/7-00-introduction-to-neuroscience-fall-2005/"
+        },
+        {
+          "title": "OpenStax – Biology Chapter on Neurons",
+          "url": "https://openstax.org/books/biology-2e/pages/2-4-the-nervous-system"
+        },
+        {
+          "title": "Neuroscience – Coursera (Free Audit)",
+          "url": "https://www.coursera.org/learn/neuroscience"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Systems Neuroscience",
+      "description": "Study major brain systems (sensory, motor, limbic) and how networks generate behavior and perception.",
+      "estimated_time": "6 weeks",
+      "resources": [
+        {
+          "title": "Harvard Medical School – Neurobiology Lecture Series",
+          "url": "https://onlinelearning.hms.harvard.edu/course/view.php?id=102"
+        },
+        {
+          "title": "Society for Neuroscience – BrainFacts: Systems",
+          "url": "https://www.brainfacts.org/brain-anatomy-and-function/brain-structures"
+        },
+        {
+          "title": "Khan Academy – Sensory and Motor Systems",
+          "url": "https://www.khanacademy.org/science/biology/human-biology/sensory-system"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Cognitive & Behavioral Neuroscience",
+      "description": "Connect neural mechanisms to cognition, learning, memory, and psychiatric disorders.",
+      "estimated_time": "5 weeks",
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare – Cognitive Neuroscience",
+          "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/9-13-cognitive-neuroscience-fall-2009/"
+        },
+        {
+          "title": "Neuroscience Online – Learning and Memory",
+          "url": "https://nba.uth.edu/neuroscience-online/learning-and-memory/"
+        },
+        {
+          "title": "BrainFacts.org – Learning & Memory",
+          "url": "https://www.brainfacts.org/education/education-articles/2020/learning-and-memory"
+        }
+      ],
+      "children": [
+        {
+          "title": "Foundations of Cognitive & Behavioral Neuroscience",
+          "description": "Learn core concepts, brain anatomy, and basic neural mechanisms underlying cognition and behavior.",
+          "estimated_time": "4 weeks",
+          "resources": [
+            {
+              "title": "Neuroscience Online (UTHealth)",
+              "url": "https://nba.uth.tmc.edu/neuroscience/"
+            },
+            {
+              "title": "MIT OpenCourseWare – Introduction to Neuroscience",
+              "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/9-01-neuroscience-and-behavior-fall-2020/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Perception, Attention, and Sensory Processing",
+          "description": "Explore how sensory information is encoded, integrated, and directed by attention in the brain.",
+          "estimated_time": "3 weeks",
+          "resources": [
+            {
+              "title": "Khan Academy – Sensory and Perceptual Systems",
+              "url": "https://www.khanacademy.org/science/health-and-medicine/neuroscience"
+            },
+            {
+              "title": "Neuroscience Online – Sensory Systems Chapter",
+              "url": "https://nba.uth.tmc.edu/neuroscience/chapter6.html"
+            }
+          ],
+          "children": [
+            {
+              "title": "Sensory Systems Overview",
+              "description": "Understand the anatomy and physiology of primary sensory modalities (vision, audition, somatosensation, olfaction, gustation) and how sensory information is transduced and transmitted to the brain.",
+              "estimated_time": "6 hours",
+              "resources": [
+                {
+                  "title": "Neuroscience Online: Sensory Systems",
+                  "url": "https://nba.uth.tmc.edu/neuroscience/m/sensory_systems.html"
+                },
+                {
+                  "title": "MIT OpenCourseWare – Lecture 3: Sensory Systems",
+                  "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/9-01-neuroscience-fall-2020/lecture-videos/lecture-3-sensory-systems/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Fundamentals of Perception",
+              "description": "Learn how the brain constructs percepts from raw sensory input, covering feature detection, object recognition, and perceptual constancies.",
+              "estimated_time": "5 hours",
+              "resources": [
+                {
+                  "title": "Khan Academy – Sensation and Perception",
+                  "url": "https://www.khanacademy.org/science/biology/human-biology/sensory-systems/v/sensation-and-perception"
+                },
+                {
+                  "title": "Neuroscience Online – Perception Chapter",
+                  "url": "https://nba.uth.tmc.edu/neuroscience/m/perception.html"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Attention Mechanisms",
+              "description": "Explore neural bases of selective, divided, and sustained attention, including cortical networks and attentional modulation of sensory processing.",
+              "estimated_time": "4 hours",
+              "resources": [
+                {
+                  "title": "Frontiers in Human Neuroscience – Review of Attention Networks",
+                  "url": "https://www.frontiersin.org/articles/10.3389/fnhum.2018.00112/full"
+                },
+                {
+                  "title": "MIT OpenCourseWare – Lecture 7: Attention",
+                  "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/9-01-neuroscience-fall-2020/lecture-videos/lecture-7-attention/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Computational & Experimental Approaches",
+              "description": "Gain familiarity with methods used to study perception and attention, including psychophysics, neuroimaging, and computational modeling.",
+              "estimated_time": "5 hours",
+              "resources": [
+                {
+                  "title": "OpenStax – Psychophysics",
+                  "url": "https://openstax.org/books/psychology-2e/pages/8-2-psychophysics"
+                },
+                {
+                  "title": "Stanford CS 221 – Perceptual Computing Chapter",
+                  "url": "https://web.stanford.edu/class/cs221/"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Learning, Memory, and Decision-Making",
+          "description": "Understand neural circuits of memory formation, consolidation, and the neurobiology of decision processes.",
+          "estimated_time": "4 weeks",
+          "resources": [
+            {
+              "title": "MIT OpenCourseWare – The Human Brain",
+              "url": "https://ocw.mit.edu/courses/brain-and-cognitive-sciences/9-03-the-human-brain-fall-2015/"
+            },
+            {
+              "title": "Harvard Online – Brain and Behavior (Free)",
+              "url": "https://online-learning.harvard.edu/course/brain-and-behavior"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Research Methods in Behavioral Neuroscience",
+          "description": "Gain practical knowledge of experimental designs, neuroimaging, electrophysiology, and data analysis techniques.",
+          "estimated_time": "5 weeks",
+          "resources": [
+            {
+              "title": "Society for Neuroscience – Student Resources",
+              "url": "https://www.sfn.org/education"
+            },
+            {
+              "title": "Coursera – Fundamentals of Neuroscience, Part 3 (Free Audit)",
+              "url": "https://www.coursera.org/learn/fundamentals-neuroscience-part3"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

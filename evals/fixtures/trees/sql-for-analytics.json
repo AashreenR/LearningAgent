@@ -1,0 +1,409 @@
+{
+  "topic": "SQL for analytics\"",
+  "nodes": [
+    {
+      "title": "SQL Fundamentals",
+      "description": "Learn basic syntax, data types, and CRUD operations to write simple queries.",
+      "estimated_time": "10 hours",
+      "resources": [
+        {
+          "title": "SQL Tutorial - W3Schools",
+          "url": "https://www.w3schools.com/sql/"
+        },
+        {
+          "title": "Khan Academy: Intro to SQL",
+          "url": "https://www.khanacademy.org/computing/computer-programming/sql"
+        },
+        {
+          "title": "PostgreSQL Documentation – SQL Syntax",
+          "url": "https://www.postgresql.org/docs/current/sql-syntax.html"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Data Retrieval & Aggregation",
+      "description": "Master SELECT, WHERE, JOINs, GROUP BY, HAVING, and window functions for analytical queries.",
+      "estimated_time": "12 hours",
+      "resources": [
+        {
+          "title": "Mode Analytics SQL Tutorial",
+          "url": "https://mode.com/sql-tutorial/"
+        },
+        {
+          "title": "SQLBolt – Interactive Lessons",
+          "url": "https://sqlbolt.com/"
+        }
+      ],
+      "children": [
+        {
+          "title": "SELECT & Filtering Basics",
+          "description": "Learn to retrieve columns, filter rows with WHERE, and sort results. Outcome: write correct basic queries for analytics tasks.",
+          "estimated_time": "3h",
+          "resources": [
+            {
+              "title": "PostgreSQL SELECT Documentation",
+              "url": "https://www.postgresql.org/docs/current/sql-select.html"
+            },
+            {
+              "title": "SQLBolt – SELECT Queries",
+              "url": "https://sqlbolt.com/lesson/select_queries"
+            },
+            {
+              "title": "Mode Analytics – Intro to SELECT",
+              "url": "https://mode.com/sql-tutorial/introduction/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Joins & Set Operations",
+          "description": "Combine data from multiple tables using INNER, LEFT, RIGHT, FULL joins and UNION. Outcome: assemble comprehensive datasets for analysis.",
+          "estimated_time": "4h",
+          "resources": [
+            {
+              "title": "PostgreSQL Join Types",
+              "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"
+            },
+            {
+              "title": "SQLBolt – Join Queries",
+              "url": "https://sqlbolt.com/lesson/join_queries"
+            },
+            {
+              "title": "Mode Analytics – JOIN Tutorial",
+              "url": "https://mode.com/sql-tutorial/join/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "GROUP BY, Aggregations & HAVING",
+          "description": "Summarize data with COUNT, SUM, AVG, MIN, MAX, and filter groups using HAVING. Outcome: produce aggregated metrics for reports.",
+          "estimated_time": "4h",
+          "resources": [
+            {
+              "title": "PostgreSQL GROUP BY Documentation",
+              "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-GROUPBY"
+            },
+            {
+              "title": "SQLBolt – GROUP BY Lesson",
+              "url": "https://sqlbolt.com/lesson/group_by"
+            },
+            {
+              "title": "Mode Analytics – Aggregation",
+              "url": "https://mode.com/sql-tutorial/aggregation/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Window Functions & Advanced Aggregation",
+          "description": "Apply ROW_NUMBER, RANK, LAG/LEAD, and cumulative totals without collapsing rows. Outcome: perform time‑series and ranking analyses directly in SQL.",
+          "estimated_time": "5h",
+          "resources": [
+            {
+              "title": "PostgreSQL Window Functions Tutorial",
+              "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+            },
+            {
+              "title": "Mode Analytics – Window Functions",
+              "url": "https://mode.com/sql-tutorial/window-functions/"
+            },
+            {
+              "title": "SQLZoo – Window Functions",
+              "url": "https://sqlzoo.net/wiki/Window_functions"
+            }
+          ],
+          "children": [
+            {
+              "title": "Window Functions Fundamentals",
+              "description": "Learn the syntax, OVER clause, and partitioning to compute row‑wise calculations without collapsing rows.",
+              "estimated_time": "4h",
+              "resources": [
+                {
+                  "title": "PostgreSQL Window Functions Tutorial",
+                  "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+                },
+                {
+                  "title": "MySQL Window Functions Documentation",
+                  "url": "https://dev.mysql.com/doc/refman/8.0/en/window-functions.html"
+                },
+                {
+                  "title": "SQL Server Window Functions Overview",
+                  "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/window-functions-transact-sql?view=sql-server-ver16"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Common Window Functions & Use Cases",
+              "description": "Master ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, and cumulative aggregates for analytics tasks like pagination, running totals, and change detection.",
+              "estimated_time": "5h",
+              "resources": [
+                {
+                  "title": "Mode Analytics Window Functions Guide",
+                  "url": "https://mode.com/sql-tutorial/sql-window-functions/"
+                },
+                {
+                  "title": "PostgreSQL Built‑in Window Functions",
+                  "url": "https://www.postgresql.org/docs/current/functions-window.html"
+                },
+                {
+                  "title": "SQL Server Ranking Functions",
+                  "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rank-transact-sql?view=sql-server-ver16"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Advanced Aggregation: GROUPING SETS, ROLLUP, CUBE",
+              "description": "Explore multi‑dimensional aggregation techniques to produce subtotals, grand totals, and pivot‑like results in a single query.",
+              "estimated_time": "4h",
+              "resources": [
+                {
+                  "title": "MySQL GROUP BY Modifiers (ROLLUP, CUBE, GROUPING SETS)",
+                  "url": "https://dev.mysql.com/doc/refman/8.0/en/group-by-modifiers.html"
+                },
+                {
+                  "title": "PostgreSQL GROUPING SETS Documentation",
+                  "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+                },
+                {
+                  "title": "SQL Server GROUP BY Extensions",
+                  "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql?view=sql-server-ver16#grouping-sets-rollup-and-cube"
+                }
+              ],
+              "children": [
+                {
+                  "title": "GROUPING SETS Overview",
+                  "description": "Learn the syntax and use‑cases of GROUPING SETS to produce multiple groupings in a single query.",
+                  "estimated_time": "2 hours",
+                  "resources": [
+                    {
+                      "title": "PostgreSQL GROUPING SETS docs",
+                      "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-GROUPING-SETS"
+                    },
+                    {
+                      "title": "SQL Server GROUPING SETS tutorial (Microsoft)",
+                      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-clause-transact-sql?view=sql-server-ver16#grouping-sets"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "Hierarchical Totals with ROLLUP",
+                  "description": "Apply ROLLUP to generate subtotals and grand totals across hierarchical dimensions.",
+                  "estimated_time": "3 hours",
+                  "resources": [
+                    {
+                      "title": "Oracle ROLLUP documentation",
+                      "url": "https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/SELECT.html#GUID-0C9C4C44-5D0E-4A5F-A5C0-3D0B2F9E9F1F"
+                    },
+                    {
+                      "title": "Mode Analytics ROLLUP guide",
+                      "url": "https://mode.com/sql-tutorial/rollup/"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "Multidimensional Aggregation with CUBE",
+                  "description": "Use CUBE to compute all combinations of groupings for multidimensional analysis.",
+                  "estimated_time": "3 hours",
+                  "resources": [
+                    {
+                      "title": "SQL Server CUBE reference (Microsoft)",
+                      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-clause-transact-sql?view=sql-server-ver16#cube"
+                    },
+                    {
+                      "title": "BigQuery CUBE function docs",
+                      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#grouping_sets"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "Performance & Best Practices",
+                  "description": "Learn how to optimize GROUPING SETS, ROLLUP, and CUBE queries, understand execution plans, and avoid common pitfalls.",
+                  "estimated_time": "2.5 hours",
+                  "resources": [
+                    {
+                      "title": "SQL Server query plan guide (Microsoft)",
+                      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/understanding-query-execution-plans?view=sql-server-ver16"
+                    },
+                    {
+                      "title": "PostgreSQL performance tips for GROUPING SETS",
+                      "url": "https://www.cybertec-postgresql.com/en/grouping-sets-optimisation/"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "title": "Combining Window Functions with Advanced Aggregation",
+              "description": "Apply window functions on top of GROUPING SETS results and vice‑versa to solve complex reporting scenarios like moving averages per subgroup with subtotals.",
+              "estimated_time": "5h",
+              "resources": [
+                {
+                  "title": "Advanced SQL Patterns – Window + Grouping",
+                  "url": "https://mode.com/blog/advanced-sql-patterns/"
+                },
+                {
+                  "title": "PostgreSQL Example: Running Totals with GROUPING SETS",
+                  "url": "https://www.postgresql.org/docs/current/tutorial-window.html#WINDOW-EXAMPLES"
+                },
+                {
+                  "title": "SQL Server: Combining OVER with GROUPING SETS",
+                  "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql?view=sql-server-ver16#combining-with-grouping-sets"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Performance Tuning & Best Practices",
+              "description": "Learn indexing, execution plan analysis, and query refactoring techniques to keep window and aggregation queries efficient on large datasets.",
+              "estimated_time": "3h",
+              "resources": [
+                {
+                  "title": "PostgreSQL Performance Tips for Window Functions",
+                  "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+                },
+                {
+                  "title": "MySQL Optimizing Window Functions",
+                  "url": "https://dev.mysql.com/doc/refman/8.0/en/window-function-optimizations.html"
+                },
+                {
+                  "title": "SQL Server Query Performance Guide",
+                  "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-performance-tuning?view=sql-server-ver16"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Advanced Analytics Functions",
+      "description": "Use CTEs, subqueries, pivoting, and statistical functions to perform deeper analysis.",
+      "estimated_time": "15 hours",
+      "resources": [
+        {
+          "title": "PostgreSQL – Window Functions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+        },
+        {
+          "title": "Google Cloud BigQuery – SQL for Analytics (Free Codelab)",
+          "url": "https://codelabs.developers.google.com/codelabs/bigquery-sql-analytics"
+        },
+        {
+          "title": "SQLServerTutorial – Common Table Expressions",
+          "url": "https://www.sqlservertutorial.net/sql-server-basics/sql-server-cte/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Performance, Best Practices & Visualization",
+      "description": "Learn indexing, query planning, and how to export results for BI tools.",
+      "estimated_time": "8 hours",
+      "resources": [
+        {
+          "title": "MySQL – Optimizing Queries",
+          "url": "https://dev.mysql.com/doc/refman/8.0/en/optimizing-queries.html"
+        },
+        {
+          "title": "DataCamp – Introduction to Data Visualization with SQL (Free Chapter)",
+          "url": "https://www.datacamp.com/courses/introduction-to-data-visualization-with-sql"
+        }
+      ],
+      "children": [
+        {
+          "title": "Understanding Query Execution Plans",
+          "description": "Learn to read EXPLAIN output, identify scan types, joins, and bottlenecks to diagnose performance issues.",
+          "estimated_time": "3 hours",
+          "resources": [
+            {
+              "title": "PostgreSQL EXPLAIN Documentation",
+              "url": "https://www.postgresql.org/docs/current/using-explain.html"
+            },
+            {
+              "title": "SQL Server Query Performance Basics",
+              "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/query-performance-basics?view=sql-server-ver16"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Indexing and Partitioning for Analytic Workloads",
+          "description": "Design effective indexes, columnstore indexes, and table partitioning to accelerate large‑scale analytical queries.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "MySQL Index Optimization",
+              "url": "https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html"
+            },
+            {
+              "title": "Snowflake Clustering Overview",
+              "url": "https://docs.snowflake.com/en/user-guide/tables-clustering.html"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Advanced Query Optimization Techniques",
+          "description": "Apply CTEs, window functions, predicate push‑down, and materialized views to write high‑performance analytical SQL.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "BigQuery Performance Best Practices",
+              "url": "https://cloud.google.com/bigquery/docs/best-practices-performance"
+            },
+            {
+              "title": "PostgreSQL Performance Tips",
+              "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "SQL Coding Best Practices for Analytics",
+          "description": "Adopt naming conventions, DRY query patterns, proper NULL handling, and incremental load strategies for maintainable analytics pipelines.",
+          "estimated_time": "3 hours",
+          "resources": [
+            {
+              "title": "SQLFluff Style Guide",
+              "url": "https://www.sqlfluff.com/style-guide/"
+            },
+            {
+              "title": "Mode Analytics SQL Best Practices",
+              "url": "https://mode.com/sql-tutorial/sql-best-practices/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Visualizing Query Results with Free BI Tools",
+          "description": "Connect SQL databases to Power BI Desktop, Google Data Studio, or Tableau Public and build interactive dashboards.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "Power BI Desktop Getting Started",
+              "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started"
+            },
+            {
+              "title": "Google Data Studio Connect to SQL",
+              "url": "https://support.google.com/datastudio/answer/6370296?hl=en"
+            },
+            {
+              "title": "Tableau Public Free Training",
+              "url": "https://www.tableau.com/learn/training/20201"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

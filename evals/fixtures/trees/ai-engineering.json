@@ -1,0 +1,150 @@
+{
+  "topic": "Ai engineering",
+  "nodes": [
+    {
+      "title": "Fundamentals of Machine Learning",
+      "description": "Grasp core concepts, algorithms, and evaluation metrics to build and assess predictive models.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "Andrew Ng Machine Learning (Coursera)",
+          "url": "https://www.coursera.org/learn/machine-learning"
+        },
+        {
+          "title": "StatQuest YouTube Playlist",
+          "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Model Deployment & MLOps Basics",
+      "description": "Acquire skills to containerize models, set up CI/CD pipelines, and monitor performance in production.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "FastAPI Documentation",
+          "url": "https://fastapi.tiangolo.com"
+        },
+        {
+          "title": "Docker Get Started Guide",
+          "url": "https://docs.docker.com/get-started/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Large Language Models & Prompt Engineering",
+      "description": "Understand LLM fundamentals, fine‑tuning techniques, and craft effective prompts for AI applications.",
+      "estimated_time": "3 weeks",
+      "resources": [
+        {
+          "title": "OpenAI API Quickstart",
+          "url": "https://platform.openai.com/docs/quickstart"
+        },
+        {
+          "title": "Prompt Engineering Guide (DeepLearning.AI)",
+          "url": "https://learn.deeplearning.ai/courses/prompt-engineering"
+        }
+      ],
+      "children": [
+        {
+          "title": "LLM Fundamentals",
+          "description": "Understand the architecture, training process, and capabilities of large language models, including tokenization, transformers, and scaling laws.",
+          "estimated_time": "8 hours",
+          "resources": [
+            {
+              "title": "Transformer Architecture – The Illustrated Guide",
+              "url": "https://jalammar.github.io/illustrated-transformer/"
+            },
+            {
+              "title": "OpenAI API Documentation – Models Overview",
+              "url": "https://platform.openai.com/docs/models"
+            },
+            {
+              "title": "Hugging Face – Introduction to Transformers",
+              "url": "https://huggingface.co/docs/transformers/index"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Prompt Engineering Basics",
+          "description": "Learn how to craft effective prompts, control output format, and use few‑shot prompting to guide LLM behavior.",
+          "estimated_time": "6 hours",
+          "resources": [
+            {
+              "title": "OpenAI Cookbook – Prompt Design",
+              "url": "https://github.com/openai/openai-cookbook/blob/main/examples/Prompt_design.ipynb"
+            },
+            {
+              "title": "Prompt Engineering Guide – DeepLearning.AI",
+              "url": "https://learn.deeplearning.ai/courses/prompt-engineering/"
+            },
+            {
+              "title": "Effective Prompting – Cohere Docs",
+              "url": "https://docs.cohere.com/docs/prompting"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Advanced Prompt Techniques & Evaluation",
+          "description": "Explore chain‑of‑thought, self‑consistency, prompt tuning, and methods to evaluate prompt quality and bias.",
+          "estimated_time": "7 hours",
+          "resources": [
+            {
+              "title": "Chain‑of‑Thought Prompting – Google AI Blog",
+              "url": "https://ai.googleblog.com/2022/09/chain-of-thought-prompting-improves.html"
+            },
+            {
+              "title": "Prompt Tuning – Hugging Face Tutorial",
+              "url": "https://huggingface.co/docs/transformers/main/en/main_classes/prompt_tuning"
+            },
+            {
+              "title": "Eval Harness – OpenAI",
+              "url": "https://github.com/openai/evals"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Fine‑tuning & Deploying Custom LLMs",
+          "description": "Gain hands‑on experience fine‑tuning open‑source LLMs, managing datasets, and deploying models via APIs or containers.",
+          "estimated_time": "10 hours",
+          "resources": [
+            {
+              "title": "Fine‑tuning LLMs – Hugging Face Course",
+              "url": "https://huggingface.co/course/chapter3/3"
+            },
+            {
+              "title": "OpenAI Fine‑tuning Guide",
+              "url": "https://platform.openai.com/docs/guides/fine-tuning"
+            },
+            {
+              "title": "Deploy LLM with FastAPI – FreeCodeCamp",
+              "url": "https://www.freecodecamp.org/news/deploy-llm-fastapi/"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "title": "Ethics, Safety, and Governance in AI",
+      "description": "Explore responsible AI practices, bias mitigation, and regulatory considerations for safe deployment.",
+      "estimated_time": "2 weeks",
+      "resources": [
+        {
+          "title": "Google AI Principles",
+          "url": "https://ai.google/principles"
+        },
+        {
+          "title": "EU AI Act Summary (European Commission)",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

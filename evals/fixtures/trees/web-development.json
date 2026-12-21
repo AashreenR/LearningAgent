@@ -1,0 +1,328 @@
+{
+  "topic": "Web Development",
+  "nodes": [
+    {
+      "title": "HTML & CSS Foundations",
+      "description": "Learn to structure web pages with HTML and style them using CSS, covering semantic markup, layout techniques, and responsive design.",
+      "estimated_time": "2 weeks",
+      "resources": [
+        {
+          "title": "MDN Web Docs – HTML",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        },
+        {
+          "title": "MDN Web Docs – CSS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        },
+        {
+          "title": "freeCodeCamp – Responsive Web Design Certification",
+          "url": "https://www.freecodecamp.org/learn/responsive-web-design/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "JavaScript Basics",
+      "description": "Gain core programming skills in JavaScript, including variables, control flow, functions, DOM manipulation, and ES6 features.",
+      "estimated_time": "3 weeks",
+      "resources": [
+        {
+          "title": "MDN Web Docs – JavaScript Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        },
+        {
+          "title": "freeCodeCamp – JavaScript Algorithms & Data Structures",
+          "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/"
+        },
+        {
+          "title": "Eloquent JavaScript (free online book)",
+          "url": "https://eloquentjavascript.net/"
+        }
+      ],
+      "children": [
+        {
+          "title": "Variables and Data Types",
+          "description": "Learn how to declare variables, understand primitive types and type coercion.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "MDN JavaScript Basics",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction"
+            },
+            {
+              "title": "JavaScript.info – Values, Types, and Variables",
+              "url": "https://javascript.info/types"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Control Flow",
+          "description": "Master if/else, switch, loops, and logical operators to direct program execution.",
+          "estimated_time": "3 hours",
+          "resources": [
+            {
+              "title": "MDN Control Flow and Error Handling",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+            },
+            {
+              "title": "freeCodeCamp – Basic JavaScript: Conditionals and Loops",
+              "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Functions and Scope",
+          "description": "Understand function declarations, expressions, arrow functions, and lexical scope.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "MDN Functions",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+            },
+            {
+              "title": "JavaScript.info – Functions",
+              "url": "https://javascript.info/function-basics"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "DOM Manipulation",
+          "description": "Interact with web pages by selecting elements, handling events, and updating the DOM.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "MDN Introduction to the DOM",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+            },
+            {
+              "title": "freeCodeCamp – Basic JavaScript: The Document Object Model",
+              "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/the-document-object-model"
+            }
+          ],
+          "children": [
+            {
+              "title": "Understanding the DOM Structure",
+              "description": "Learn what the Document Object Model is, its tree representation, and how browsers expose it to JavaScript.",
+              "estimated_time": "2 hours",
+              "resources": [
+                {
+                  "title": "MDN – Introduction to the DOM",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+                },
+                {
+                  "title": "JavaScript.info – The DOM",
+                  "url": "https://javascript.info/dom"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Selecting and Traversing Nodes",
+              "description": "Master methods to query, select, and navigate elements using selectors, getElementById, querySelectorAll, and traversal properties.",
+              "estimated_time": "3 hours",
+              "resources": [
+                {
+                  "title": "MDN – Document.querySelector()",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector"
+                },
+                {
+                  "title": "FreeCodeCamp – Basic DOM Manipulation",
+                  "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/basic-javascript/#basic-dom-manipulation"
+                }
+              ],
+              "children": [
+                {
+                  "title": "CSS selector fundamentals",
+                  "description": "Learn basic CSS selectors and how they map to DOM elements for targeting with JavaScript.",
+                  "estimated_time": "1.5 hours",
+                  "resources": [
+                    {
+                      "title": "MDN CSS Selectors reference",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors"
+                    },
+                    {
+                      "title": "W3Schools CSS Selectors tutorial",
+                      "url": "https://www.w3schools.com/css/css_selectors.asp"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "DOM query methods",
+                  "description": "Master querySelector, querySelectorAll, getElementById, getElementsByClassName, and getElementsByTagName to retrieve nodes.",
+                  "estimated_time": "2 hours",
+                  "resources": [
+                    {
+                      "title": "MDN Document.querySelector guide",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector"
+                    },
+                    {
+                      "title": "MDN Document.getElementById reference",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById"
+                    },
+                    {
+                      "title": "FreeCodeCamp element selection article",
+                      "url": "https://www.freecodecamp.org/news/how-to-select-element-with-javascript/"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "Traversing the DOM tree",
+                  "description": "Use parent, child, sibling, and closest properties/methods to navigate between related nodes.",
+                  "estimated_time": "2 hours",
+                  "resources": [
+                    {
+                      "title": "MDN Traversing the DOM",
+                      "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents#traversing_the_dom"
+                    },
+                    {
+                      "title": "W3Schools DOM navigation tutorial",
+                      "url": "https://www.w3schools.com/js/js_htmldom_navigation.asp"
+                    },
+                    {
+                      "title": "FreeCodeCamp DOM traversal guide",
+                      "url": "https://www.freecodecamp.org/news/dom-traversal-javascript/"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "title": "Working with node collections",
+                  "description": "Understand NodeList vs HTMLCollection, convert to arrays, and iterate efficiently.",
+                  "estimated_time": "1.5 hours",
+                  "resources": [
+                    {
+                      "title": "MDN NodeList reference",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/API/NodeList"
+                    },
+                    {
+                      "title": "MDN HTMLCollection reference",
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection"
+                    },
+                    {
+                      "title": "FreeCodeCamp converting NodeList to array",
+                      "url": "https://www.freecodecamp.org/news/how-to-convert-nodeList-to-array/"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "title": "Modifying Content, Styles, and Attributes",
+              "description": "Practice changing text, HTML, CSS styles, and attributes dynamically via properties like textContent, innerHTML, style, setAttribute.",
+              "estimated_time": "4 hours",
+              "resources": [
+                {
+                  "title": "MDN – Element.innerHTML",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML"
+                },
+                {
+                  "title": "W3Schools – DOM Manipulation",
+                  "url": "https://www.w3schools.com/js/js_htmldom_methods.asp"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Event Handling and Dynamic Updates",
+              "description": "Learn to attach event listeners, handle user interactions, and update the DOM in response to events.",
+              "estimated_time": "5 hours",
+              "resources": [
+                {
+                  "title": "MDN – EventTarget.addEventListener()",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener"
+                },
+                {
+                  "title": "JavaScript.info – Browser events",
+                  "url": "https://javascript.info/events"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Asynchronous JavaScript",
+          "description": "Learn callbacks, promises, async/await, and handling asynchronous operations.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "MDN Asynchronous JavaScript",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous"
+            },
+            {
+              "title": "JavaScript.info – Async/await",
+              "url": "https://javascript.info/async"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "title": "Front‑End Framework (React)",
+      "description": "Learn to build interactive UI components with React, covering JSX, state management, hooks, and component composition.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "React Official Documentation",
+          "url": "https://reactjs.org/docs/getting-started.html"
+        },
+        {
+          "title": "freeCodeCamp – Front End Libraries Certification",
+          "url": "https://www.freecodecamp.org/learn/front-end-libraries/"
+        },
+        {
+          "title": "Scrimba – Learn React for Free",
+          "url": "https://scrimba.com/learn/learnreact"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Back‑End Development with Node.js & Express",
+      "description": "Create server‑side applications, RESTful APIs, and handle data with Node.js, Express, and basic file/database operations.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "Node.js Official Documentation",
+          "url": "https://nodejs.org/en/docs/"
+        },
+        {
+          "title": "Express.js Guide",
+          "url": "https://expressjs.com/en/starter/guide.html"
+        },
+        {
+          "title": "freeCodeCamp – APIs and Microservices Certification",
+          "url": "https://www.freecodecamp.org/learn/apis-and-microservices/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Deployment & Full‑Stack Integration",
+      "description": "Learn to deploy full‑stack applications, configure environment variables, and use services like Netlify or Vercel for hosting.",
+      "estimated_time": "2 weeks",
+      "resources": [
+        {
+          "title": "Netlify Docs – Deploy a Site",
+          "url": "https://docs.netlify.com/site-deploys/create-deploys/"
+        },
+        {
+          "title": "Vercel Documentation",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "title": "GitHub Pages Guide",
+          "url": "https://pages.github.com/"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

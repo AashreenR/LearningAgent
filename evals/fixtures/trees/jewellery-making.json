@@ -1,0 +1,332 @@
+{
+  "topic": "Jewellery Making",
+  "nodes": [
+    {
+      "title": "Fundamentals of Materials & Tools",
+      "description": "Identify common metals, beads, wires, and essential hand tools; understand safety and material properties for beginner projects.",
+      "estimated_time": "2 weeks",
+      "resources": [
+        {
+          "title": "Jewelry Making Basics – The Spruce Crafts",
+          "url": "https://www.thesprucecrafts.com/jewelry-making-basics-4177219"
+        },
+        {
+          "title": "Free Lessons – Bead School",
+          "url": "https://www.beadschool.com/free-lessons"
+        },
+        {
+          "title": "Intro to Jewelry Tools – Craftsy (free preview)",
+          "url": "https://www.craftsy.com/jewelry/tools"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Metalworking Basics for Jewelry",
+      "description": "Master soldering, shaping, and polishing of soft metals to fabricate rings, bracelets, and structural components.",
+      "estimated_time": "4 weeks",
+      "resources": [
+        {
+          "title": "Metalworking Introduction – Ganoksin",
+          "url": "https://www.ganoksin.com/education/metalworking"
+        },
+        {
+          "title": "Basic Jewelry Soldering – Instructables",
+          "url": "https://www.instructables.com/Basic-Jewelry-Soldering/"
+        },
+        {
+          "title": "Polishing Metals – Bead School",
+          "url": "https://www.beadschool.com/polishing-metals"
+        }
+      ],
+      "children": [
+        {
+          "title": "Safety & Tools Overview",
+          "description": "Learn essential safety practices, identify core hand tools, and set up an ergonomic workspace for jewelry metalworking.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "Jewelry Safety Guidelines – Ganoksin",
+              "url": "https://www.ganoksin.com/article/jewelry-safety-guidelines/"
+            },
+            {
+              "title": "Metalworking Tools Basics – Rio Grande",
+              "url": "https://www.riogrande.com/education/metalworking-tools-basics"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Metal Types & Selection",
+          "description": "Understand common jewelry alloys, their properties, and how to choose the right metal for different designs.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "Metal Types for Jewelry – Ganoksin",
+              "url": "https://www.ganoksin.com/article/metal-types/"
+            },
+            {
+              "title": "Jewelry Metals Chart – The Spruce Crafts",
+              "url": "https://www.thesprucecrafts.com/jewelry-metals-chart-4176182"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Forming Techniques (Hammering, Bending, Annealing)",
+          "description": "Master basic shaping methods, including planishing, raising, and annealing to control metal hardness.",
+          "estimated_time": "6 hours",
+          "resources": [
+            {
+              "title": "Forming Metals – Ganoksin",
+              "url": "https://www.ganoksin.com/article/forming-metals/"
+            },
+            {
+              "title": "Annealing Basics – Ganoksin",
+              "url": "https://www.ganoksin.com/article/annealing/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Soldering & Joining",
+          "description": "Learn the principles of hard and soft soldering, flux use, and creating strong, clean joints for components.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "Soldering Basics – Ganoksin",
+              "url": "https://www.ganoksin.com/article/soldering-basics/"
+            },
+            {
+              "title": "Soldering Techniques – Rio Grande",
+              "url": "https://www.riogrande.com/education/soldering-techniques"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Finishing (Polishing, Patina, Cleaning)",
+          "description": "Apply finishing methods to achieve smooth surfaces, desired patinas, and professional-grade shine.",
+          "estimated_time": "4 hours",
+          "resources": [
+            {
+              "title": "Polishing & Finishing – Ganoksin",
+              "url": "https://www.ganoksin.com/article/polishing-finish/"
+            },
+            {
+              "title": "Patina Techniques – Rio Grande",
+              "url": "https://www.riogrande.com/education/patina"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "title": "Design & Finishing Techniques",
+      "description": "Apply design principles, basic stone setting, and final finishing methods to create professional‑look pieces.",
+      "estimated_time": "3 weeks",
+      "resources": [
+        {
+          "title": "Jewelry Design Basics – The Spruce Crafts",
+          "url": "https://www.thesprucecrafts.com/jewelry-design-basics-4177300"
+        },
+        {
+          "title": "Stone Setting Guide – Bead School",
+          "url": "https://www.beadschool.com/stone-setting"
+        },
+        {
+          "title": "Polishing Jewelry – Instructables",
+          "url": "https://www.instructables.com/Polishing-Jewelry/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "title": "Gemstones & Stone Setting",
+      "description": "Explore gemstone properties, identification, grading, and basic setting techniques to incorporate stones into jewelry designs.",
+      "estimated_time": "2 weeks",
+      "resources": [
+        {
+          "title": "Gemstone Basics – GIA",
+          "url": "https://www.gia.edu/gemstones-101"
+        },
+        {
+          "title": "Stone Setting Guide – Bead School",
+          "url": "https://www.beadschool.com/stone-setting"
+        },
+        {
+          "title": "Gemstone Identification – GemSelect",
+          "url": "https://www.gemselect.com/learn/gemstone-basics/"
+        }
+      ],
+      "children": [
+        {
+          "title": "Gemstone Fundamentals",
+          "description": "Learn the major gemstone families, their physical properties, grading criteria and ethical sourcing, enabling informed selection for settings.",
+          "estimated_time": "5 hours",
+          "resources": [
+            {
+              "title": "GIA Gemstone Basics",
+              "url": "https://www.gia.edu/gemstone-basics"
+            },
+            {
+              "title": "Ganoksin – Gemstone Identification",
+              "url": "https://www.ganoksin.com/article/gemstone-identification/"
+            }
+          ],
+          "children": [
+            {
+              "title": "Gemstone Basics",
+              "description": "Learn the classification, formation, and key physical properties of common gemstones used in jewellery.",
+              "estimated_time": "4 hours",
+              "resources": [
+                {
+                  "title": "GIA - Gemstone Basics",
+                  "url": "https://www.gia.edu/gemology"
+                },
+                {
+                  "title": "International Gem Society - Gemstone Overview",
+                  "url": "https://www.gemsociety.org/article/gemstone-basics/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Identification & Testing",
+              "description": "Master techniques to identify gemstones and assess authenticity using visual, physical, and instrumental methods.",
+              "estimated_time": "5 hours",
+              "resources": [
+                {
+                  "title": "GIA - Gemstone Identification",
+                  "url": "https://www.gia.edu/gemstone-identification"
+                },
+                {
+                  "title": "International Gem Society - How to Identify Gemstones",
+                  "url": "https://www.gemsociety.org/article/how-to-identify-gemstones/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Cutting & Shaping Fundamentals",
+              "description": "Understand the basics of cutting, faceting, and shaping gemstones to maximize brilliance and yield.",
+              "estimated_time": "6 hours",
+              "resources": [
+                {
+                  "title": "GIA - Cutting and Polishing",
+                  "url": "https://www.gia.edu/cutting-and-polishing"
+                },
+                {
+                  "title": "International Gem Society - Gemstone Cutting Basics",
+                  "url": "https://www.gemsociety.org/article/gemstone-cutting/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Setting Techniques & Care",
+              "description": "Learn common setting styles and proper gemstone care to preserve beauty and durability.",
+              "estimated_time": "4 hours",
+              "resources": [
+                {
+                  "title": "GIA - Setting Techniques",
+                  "url": "https://www.gia.edu/setting-techniques"
+                },
+                {
+                  "title": "International Gem Society - Gemstone Care",
+                  "url": "https://www.gemsociety.org/article/gemstone-care/"
+                }
+              ],
+              "children": []
+            },
+            {
+              "title": "Emerald Overview",
+              "description": "Learn about emerald's properties, grading, origins, and care, as well as tips for selecting and setting emeralds in jewelry.",
+              "estimated_time": "3 hours",
+              "resources": [
+                {
+                  "title": "Emerald Guide – GIA",
+                  "url": "https://www.gia.edu/emerald"
+                },
+                {
+                  "title": "Emerald Grading – International Gem Society",
+                  "url": "https://www.gemsociety.org/article/emerald-grading/"
+                },
+                {
+                  "title": "Emerald Setting Tips – Bead School",
+                  "url": "https://www.beadschool.com/emerald-setting-tutorial"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "title": "Handling and Safety",
+          "description": "Master proper handling, cleaning, and safety procedures to prevent damage to gemstones and ensure personal safety.",
+          "estimated_time": "3 hours",
+          "resources": [
+            {
+              "title": "Rio Grande – Stone Care Guide",
+              "url": "https://www.riogrande.com/article/stone-care"
+            },
+            {
+              "title": "GIA – Gemstone Care",
+              "url": "https://www.gia.edu/gemstone-care"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Basic Setting Techniques",
+          "description": "Practice essential setting methods such as prong, bezel, and channel, gaining hands‑on skill to securely mount stones.",
+          "estimated_time": "8 hours",
+          "resources": [
+            {
+              "title": "Bead School – Prong Setting Tutorial",
+              "url": "https://www.beadschool.com/tutorials/prong-setting"
+            },
+            {
+              "title": "Ganoksin – Basic Stone Setting",
+              "url": "https://www.ganoksin.com/article/basic-stone-setting/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Advanced Setting Methods",
+          "description": "Explore complex settings like pavé, tension, and invisible settings to achieve high‑end decorative results.",
+          "estimated_time": "10 hours",
+          "resources": [
+            {
+              "title": "Ganoksin – Advanced Stone Setting",
+              "url": "https://www.ganoksin.com/article/advanced-stone-setting"
+            },
+            {
+              "title": "YouTube – Tension Setting Guide",
+              "url": "https://www.youtube.com/watch?v=9YlHfJqg2K8"
+            }
+          ],
+          "children": []
+        },
+        {
+          "title": "Finishing, Polishing & Quality Control",
+          "description": "Learn polishing, setting inspection, and repair techniques to ensure durability and aesthetic quality of finished pieces.",
+          "estimated_time": "6 hours",
+          "resources": [
+            {
+              "title": "Ganoksin – Setting Inspection Checklist",
+              "url": "https://www.ganoksin.com/article/setting-inspection-checklist/"
+            },
+            {
+              "title": "Bead School – Polishing Metals",
+              "url": "https://www.beadschool.com/tutorials/polishing-metals"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
